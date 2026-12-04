@@ -4,7 +4,12 @@ import { h, put } from './ui.js';
 
 /**
  * A button that shows a list of actions. `items` are { label, onclick, danger }, with null for a
- * divider. Pass the same `keep` set when redrawing, and an open menu stays open.
+ * divider (dividers at the edges are dropped). Pass the same `keep` set when redrawing, and an
+ * open menu stays open.
+ *
+ * A plain button and list, not <details>: Safari on iPhone shut a <details> menu before the tap on
+ * its item landed, so the item did nothing. Nothing here depends on focus either, because Safari
+ * doesn't focus a button that is tapped. It closes after a choice, on Escape, or on a tap outside.
  */
 export function menu(label, items, keep = new Set()) {
   const box = h('div.menu');

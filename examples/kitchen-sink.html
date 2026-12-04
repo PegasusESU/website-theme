@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-layout="desktop" data-focus="on">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,13 +22,13 @@
       <span class="event-name">Theme preview</span>
     </a>
     <nav class="appnav" aria-label="Main">
-      <a href="/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#house"/></svg>Home</a>
+      <a href="/" aria-current="page">Home</a>
     </nav>
     <div class="appbar-actions"></div>
   </header>
 
   <main id="view" class="workspace" tabindex="-1">
-    <div class="page-head"><div><h1>Theme preview</h1><p class="lede">Every part of the theme, to check in light and dark.</p></div></div>
+    <div class="page-head"><div><p class="eyebrow">Pegasus ESU</p><h1>Theme <span>preview</span></h1><p class="lede">Every part of the theme, to check in light and dark.</p></div></div>
     <section class="panel">
       <h2><span class="step">1</span>Buttons and badges</h2>
       <div class="row"><button class="btn btn-solid" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg>Add</button><button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"/></svg>Download</button><button class="btn btn-danger" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trash-2"/></svg>Delete</button><button class="btn" type="button" disabled>Disabled</button><button class="icon-btn" type="button" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings"/></svg></button></div>
@@ -43,6 +43,11 @@
       </div>
       <label class="check"><input type="checkbox" checked><span>Tick box</span></label>
       <div class="chips"><button class="chip" type="button" aria-pressed="true">Chosen</button><button class="chip" type="button" aria-pressed="false">Not chosen</button></div>
+    </section>
+    <section class="panel">
+      <h2>Option cards</h2>
+      <fieldset class="options"><legend class="field-label">Main meal (choose one)</legend><label class="option"><input type="radio" name="main" checked><span>Carvery</span></label><label class="option"><input type="radio" name="main"><span>Vegetarian option</span></label><label class="option"><input type="radio" name="main" disabled><span>Sold out</span></label></fieldset>
+      <fieldset class="options"><legend class="field-label">Extras (choose any)</legend><label class="option"><input type="checkbox" name="a" checked><span>Custard</span></label><label class="option"><input type="checkbox" name="b"><span>Ice cream</span></label></fieldset>
     </section>
     <section class="panel">
       <h2>Messages and lists</h2>

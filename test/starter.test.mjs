@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildSprite } from '../scripts/build-icons.mjs';
-import { newProject } from '../scripts/new-project.mjs';
+import { headingHtml, newProject } from '../scripts/new-project.mjs';
 import { updateProject, themedProjects } from '../scripts/update-project.mjs';
 import { TEMPLATE, filesUnder } from '../scripts/theme.mjs';
 
@@ -54,5 +54,34 @@ test("update replaces theme files, leaves the project's own, and spares unsaved 
   assert.equal(read(dir, 'public/assets/styles.css'), read(TEMPLATE, 'public/assets/styles.css'));
   assert.equal(read(dir, 'public/assets/app.css'), '/* mine */');
   assert.deepEqual(themedProjects(projects), [dir]);
+  rmSync(projects, { recursive: true });
+});
+
+test('the heading puts the last word in purple, leaving a closing emoji outside', () => {
+  assert.equal(headingHtml('Christmas meal choices 🎄'), 'Christmas meal <span>choices</span> 🎄');
+  assert.equal(headingHtml('Risks'), '<span>Risks</span>');
+  assert.equal(headingHtml('Kit & <hire>'), 'Kit &amp; <span>&lt;hire&gt;</span>');
+});
+
+test('the layout is saved with the project, and an update keeps pages in step with it', () => {
+  const projects = temp();
+  const dir = newProject({ subdomain: 'kit-hire', title: 'Kit hire', layout: 'mobile', eyebrow: 'For Explorers', projects });
+  assert.equal(JSON.parse(read(dir, 'theme.json')).layout, 'mobile');
+  assert.match(read(dir, 'public/index.html'), /data-layout="mobile"[\s\S]*For Explorers[\s\S]*Kit <span>hire<\/span>/);
+  const plain = newProject({ subdomain: 'plain', title: 'Plain', projects });
+  assert.doesNotMatch(read(plain, 'public/index.html'), /class="eyebrow"/, 'no eyebrow unless asked for');
+  rmSync(plain, { recursive: true });
+  git(dir, 'init', '-q');
+  const save = () => { git(dir, 'add', '-A'); git(dir, 'commit', '-qm', 'save'); };
+  save();
+  updateProject(dir);
+  assert.equal(JSON.parse(read(dir, 'theme.json')).layout, 'mobile');
+  writeFileSync(join(dir, 'theme.json'), JSON.stringify({ layout: 'desktop', focus: 'off' }));
+  save();
+  updateProject(dir);
+  assert.equal(JSON.parse(read(dir, 'theme.json')).focus, 'off');
+  for (const page of ['public/index.html', 'public/privacy.html']) assert.match(read(dir, page), /<html lang="en-GB" data-layout="desktop" data-focus="off">/);
+  assert.throws(() => newProject({ subdomain: 'other', title: 'x', focus: 'maybe', projects }), /on or off/);
+  assert.throws(() => newProject({ subdomain: 'other', title: 'x', layout: 'wide', projects }), /desktop or mobile/);
   rmSync(projects, { recursive: true });
 });

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-layout="{{LAYOUT}}" data-focus="{{FOCUS}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
       <span class="event-name">{{TITLE}}</span>
     </a>
     <nav class="appnav" aria-label="Main">
-      <a href="/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#house"/></svg>Home</a>
+      <a href="/" aria-current="page">Home</a>
     </nav>
     <div class="appbar-actions"></div>
   </header>
@@ -31,7 +31,7 @@
   <main id="view" class="workspace" tabindex="-1">
     <div class="page-head">
       <div>
-        <h1>{{TITLE}}</h1>
+{{EYEBROW_LINE}}        <h1>{{HEADING}}</h1>
         <p class="lede">{{DESCRIPTION}}</p>
       </div>
     </div>

@@ -1,12 +1,13 @@
 // Makes a new Pegasus ESU tool from template/:
-//   npm run new -- <subdomain> "<Title>" [--description "..."] [--short "..."] [--dir <folder>]
+//   npm run new -- <subdomain> "<Title>" [--layout desktop|mobile] [--focus on|off] [--eyebrow "..."] [--description "..."]
+//                  [--short "..."] [--dir <folder>]
 // It lands beside website-theme (../<subdomain>) and deploys to <subdomain>.pegasusesu.org.uk.
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { ROOT, TEMPLATE, filesUnder, stamp } from './theme.mjs';
+import { FOCUS, LAYOUTS, ROOT, TEMPLATE, filesUnder, stamp } from './theme.mjs';
 
 const TEXT = /(\.(html|js|json|jsonc|md|webmanifest|yml)|_headers|_gitignore)$/;
 
@@ -26,16 +27,27 @@ export function clash(subdomain, projects) {
   return null;
 }
 
-export function newProject({ subdomain, title, description, short, dir, projects = resolve(ROOT, '..') }) {
+const html = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/** The page heading: the title with its last word in a <span>, shown in purple. A closing emoji stays outside it. */
+export function headingHtml(title) {
+  const words = title.trim().split(/\s+/);
+  let last = words.findLastIndex((w) => /[\p{L}\p{N}]/u.test(w));
+  if (last < 0) last = words.length - 1;
+  return words.map((w, i) => (i === last ? `<span>${html(w)}</span>` : html(w))).join(' ');
+}
+
+export function newProject({ subdomain, title, description, short, eyebrow, layout = 'desktop', focus = 'on', dir, projects = resolve(ROOT, '..') }) {
   if (!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(subdomain || '')) throw new Error('The subdomain must be lower-case letters, numbers and hyphens, such as "kit-hire".');
   if (!title?.trim()) throw new Error('Give the tool a title, such as "Kit hire".');
+  if (!LAYOUTS.includes(layout)) throw new Error(`The layout must be ${LAYOUTS.join(' or ')}.`);
+  if (!FOCUS.includes(focus)) throw new Error(`The focus must be ${FOCUS.join(' or ')}.`);
   const used = clash(subdomain, projects);
   if (used) throw new Error(`"${subdomain}" is already used by ${used}. Choose another subdomain.`);
   const target = resolve(dir || join(projects, subdomain));
   if (existsSync(target)) throw new Error(`${target} already exists.`);
 
-  const values = { SUBDOMAIN: subdomain, WORKER: subdomain, TITLE: title.trim(), SHORT: (short || title).trim(), DESCRIPTION: (description || `${title.trim()}, a Pegasus ESU tool.`).trim() };
-  const html = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const values = { SUBDOMAIN: subdomain, WORKER: subdomain, TITLE: title.trim(), SHORT: (short || title).trim(), DESCRIPTION: (description || `${title.trim()}, a Pegasus ESU tool.`).trim(), EYEBROW_LINE: eyebrow?.trim() ? `        <p class="eyebrow">${html(eyebrow.trim())}</p>\n` : '', LAYOUT: layout, FOCUS: focus, HEADING: headingHtml(title) };
   const json = (s) => JSON.stringify(s).slice(1, -1);
 
   for (const source of filesUnder(TEMPLATE)) {
@@ -43,26 +55,26 @@ export function newProject({ subdomain, title, description, short, dir, projects
     mkdirSync(dirname(to), { recursive: true });
     if (!TEXT.test(source)) { copyFileSync(source, to); continue; }
     const escape = /\.html$/.test(source) ? html : /\.(json|jsonc|webmanifest)$/.test(source) ? json : (s) => s;
-    writeFileSync(to, readFileSync(source, 'utf8').replace(/\{\{(SUBDOMAIN|WORKER|TITLE|SHORT|DESCRIPTION)\}\}/g, (_, key) => escape(values[key])));
+    writeFileSync(to, readFileSync(source, 'utf8').replace(/\{\{(SUBDOMAIN|WORKER|TITLE|SHORT|DESCRIPTION|EYEBROW_LINE|LAYOUT|FOCUS|HEADING)\}\}/g, (_, key) => (key === 'HEADING' || key === 'EYEBROW_LINE' ? values[key] : escape(values[key])) /* those two are already HTML */));
   }
   // template/package.json carries a valid stand-in name, so Dependabot can read it.
   const manifest = join(target, 'package.json');
   writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest, 'utf8')), name: values.WORKER }, null, 2) + '\n');
   renameSync(join(target, '_gitignore'), join(target, '.gitignore'));
-  stamp(target);
+  stamp(target, { layout, focus });
   return target;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { values, positionals } = parseArgs({ allowPositionals: true, options: { description: { type: 'string' }, short: { type: 'string' }, dir: { type: 'string' } } });
+    const { values, positionals } = parseArgs({ allowPositionals: true, options: { description: { type: 'string' }, eyebrow: { type: 'string' }, layout: { type: 'string' }, focus: { type: 'string' }, short: { type: 'string' }, dir: { type: 'string' } } });
     const [subdomain, title] = positionals;
     const target = newProject({ subdomain, title, ...values });
     execFileSync('git', ['init', '-q', '-b', 'main', target]);
     console.log(`Made ${target}\n\nNext:\n  cd ${target}\n  npm install\n  npm run dev      # http://localhost:8787\n  npm test\n  # fill in public/privacy.html, then:\n  npm run deploy   # https://${subdomain}.pegasusesu.org.uk`);
   } catch (e) {
     console.error(e.message);
-    console.error('Usage: npm run new -- <subdomain> "<Title>" [--description "..."] [--short "..."] [--dir <folder>]');
+    console.error('Usage: npm run new -- <subdomain> "<Title>" [--layout desktop|mobile] [--focus on|off] [--eyebrow "..."] [--description "..."] [--short "..."] [--dir <folder>]');
     process.exit(1);
   }
 }

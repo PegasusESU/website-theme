@@ -13,7 +13,8 @@ npm run deploy    # publishes to {{SUBDOMAIN}}.pegasusesu.org.uk
 
 ## Where things go
 
-- `public/index.html`: the page. Keep the app bar and footer.
+- `public/index.html`: the page. Keep the app bar, footer, and the heading and description at the top (an eyebrow above them is optional).
+- `theme.json`: the saved layout (`desktop` or `mobile`) and heading focus (`on` or `off`); see `website-theme`.
 - `public/assets/js/app.js`: the tool's code. `ui.js` has `h()`, `icon()` and `toast()`.
 - `public/assets/app.css`: the tool's styles. `styles.css` and the other theme files are replaced by updates.
 - `src/worker.js`: the API, under `/api/`.

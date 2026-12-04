@@ -9,11 +9,18 @@ const root = new URL('../public/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
 const sprite = read('assets/icons.svg');
+const { layout, focus } = JSON.parse(readFileSync(new URL('../theme.json', import.meta.url), 'utf8'));
 
 for (const page of pages) {
   test(`${page} has the app bar, footer and appearance switch`, () => {
     const html = read(page);
     for (const part of ['class="appbar"', 'class="pegasus-foot"', 'class="theme-switch"', 'id="sitefoot-version"', '/assets/theme.js']) assert.ok(html.includes(part), part);
+  });
+  test(`${page} opens with a heading whose last word is purple, with the saved settings`, () => {
+    const html = read(page);
+    assert.match(html, /<h1[^>]*>(?:(?!<\/h1>)[^])*<span>[^]*?<\/h1>/);
+    const tag = html.match(/<html\b[^>]*>/)[0];
+    for (const want of [`data-layout="${layout}"`, `data-focus="${focus}"`]) assert.ok(tag.includes(want), `${want} (from theme.json)`);
   });
   test(`${page} only uses files that exist, and nothing inline`, () => {
     const html = read(page);

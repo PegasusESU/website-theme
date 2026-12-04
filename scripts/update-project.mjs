@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ROOT, TEMPLATE, THEME_FILES, filesUnder, stamp } from './theme.mjs';
+import { ROOT, TEMPLATE, THEME_FILES, applySettings, filesUnder, settings, stamp } from './theme.mjs';
 
 export function updateProject(dir) {
   const target = resolve(dir);
@@ -16,6 +16,7 @@ export function updateProject(dir) {
   let committed = true;
   try { execFileSync('git', ['-C', target, 'rev-parse', '--verify', '-q', 'HEAD'], { stdio: 'ignore' }); } catch { committed = false; }
   if (dirty || !committed) throw new Error(`${target} has uncommitted changes. Commit them, then run the update again.`);
+  settings(target); // a mistyped setting stops here, before anything is replaced
   for (const entry of THEME_FILES) {
     for (const source of filesUnder(join(TEMPLATE, entry))) {
       const to = join(target, relative(TEMPLATE, source));
@@ -24,6 +25,7 @@ export function updateProject(dir) {
     }
   }
   stamp(target);
+  applySettings(target);
   return execFileSync('git', ['-C', target, 'status', '--porcelain']).toString().trim();
 }
 

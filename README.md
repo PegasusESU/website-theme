@@ -7,7 +7,7 @@ footer, light, dark and auto appearance, the Cabin font, [Lucide](https://lucide
 
 ```bash
 npm install
-npm run new -- kit-hire "Kit hire" --description "Borrow and return unit kit."
+npm run new -- kit-hire "Kit hire" --layout mobile --eyebrow "For Explorers" --description "Borrow and return unit kit."
 ```
 
 That makes `../kit-hire`, which deploys to **kit-hire.pegasusesu.org.uk**. It refuses a subdomain or Worker name
@@ -16,8 +16,47 @@ that a folder beside this one already uses. (It can't see Workers that aren't ch
 | Fixed | Changes per project |
 | --- | --- |
 | Cloudflare account (`account_id` in `wrangler.jsonc`) | Subdomain and Worker name |
-| Domain `pegasusesu.org.uk` | Title, short name, description |
+| Domain `pegasusesu.org.uk` | Title, short name, eyebrow, description, layout, focus |
 | Header, footer, appearance switch, styles, icons, security headers | The page contents, `app.css`, `app.js`, the API, the app icon |
+
+## Page opening and layout
+
+Every page opens with a large heading, its last word in purple (unless `--focus off`), and a description. An eyebrow above the heading is
+optional (`--eyebrow`; leave it out for none):
+
+```html
+<div class="page-head"><div>
+  <p class="eyebrow">For Explorers</p>
+  <h1>Kit <span>hire</span></h1>
+  <p class="lede">Borrow and return unit kit.</p>
+</div></div>
+```
+
+`--layout` is saved in the project's `theme.json`:
+
+| Layout | Page width | For |
+| --- | --- | --- |
+| `desktop` (default) | 1120px | Dashboards, tables, editors |
+| `mobile` | 608px | Forms mostly filled in on phones |
+
+`--focus on` (default) makes the heading's last word purple; `--focus off` gives it the same colour as the rest of the
+heading. Keep the `<span>` either way.
+
+Both are saved in `theme.json`. To change one, edit that file, commit, and run `npm run update -- ../<project>`. Pages
+a Worker builds itself need `data-layout` and `data-focus` set on their `<html>` tag by hand.
+
+## Option cards
+
+Large tappable choices that tint when picked. Use `type="radio"` for one choice, `type="checkbox"` for several; no
+JavaScript is needed.
+
+```html
+<fieldset class="options">
+  <legend class="field-label">Main meal</legend>
+  <label class="option"><input type="radio" name="main" value="carvery"><span>Carvery</span></label>
+  <label class="option"><input type="radio" name="main" value="veg"><span>Vegetarian option</span></label>
+</fieldset>
+```
 
 ## Projects update straight away
 
@@ -36,7 +75,8 @@ Then in each updated project: `npm test`, check the pages in light and dark, com
 `ui.js`, icons, fonts, logos, the shared tests and the Dependabot config. It skips a project with uncommitted changes.
 `theme.json` in each project records the version and commit it has.
 
-It doesn't touch files a project makes its own: the HTML pages, `_headers`, `src/`, `wrangler.jsonc`, `package.json`.
+It leaves the files a project makes its own: `_headers`, `src/`, `wrangler.jsonc`, `package.json`, and the HTML pages, apart
+from setting `data-layout` and `data-focus` on their `<html>` tag.
 If a change here affects those (such as the header or footer markup), make the same change in each project by hand.
 
 ## Dependabot

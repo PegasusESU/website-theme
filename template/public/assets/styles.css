@@ -134,6 +134,7 @@ p { margin: 0; }
 .eyebrow { margin: 0 0 8px; color: var(--scout-teal); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .page-head h1 { color: var(--ink); font-size: clamp(30px, 7vw, 40px); letter-spacing: -0.035em; line-height: 1.08; overflow-wrap: anywhere; }
 .page-head h1 span { color: var(--accent); }
+.page-head h1 + p { margin-top: 8px; } /* a date or note under the heading; .lede sets its own gap */
 :root[data-focus="off"] .page-head h1 span { color: inherit; }
 .page-head .lede { max-width: 62ch; margin-top: 10px; font-size: 17px; }
 .lede { font-size: 16px; color: var(--text); }

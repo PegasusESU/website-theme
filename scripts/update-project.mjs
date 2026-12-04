@@ -12,7 +12,10 @@ import { NAME, ROOT, spec } from './theme.mjs';
 const manifest = (dir) => { const f = join(dir, 'package.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; };
 export const usesTheme = (dir) => { const p = manifest(dir); return !!(p.devDependencies?.[NAME] || p.dependencies?.[NAME]); };
 
-const npmInstall = (dir, wanted) => execFileSync('npm', ['install', '--save-dev', `${NAME}@${wanted}`], { cwd: dir, stdio: 'inherit' });
+// Installing one package doesn't run the project's own postinstall, so the theme is copied in after.
+const npmInstall = (dir, wanted) => {
+  for (const args of [['install', '--save-dev', `${NAME}@${wanted}`], ['run', 'postinstall']]) execFileSync('npm', args, { cwd: dir, stdio: 'inherit' });
+};
 
 export function updateProject(dir, { wanted = spec(), install = npmInstall } = {}) {
   const target = resolve(dir);

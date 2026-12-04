@@ -87,6 +87,7 @@ version in `package.json` is the whole update. The files that stay the project's
 | --- | --- |
 | `styles.css`, `theme.js`, `footer.js`, `ui.js`, `patterns.js` | `/assets/theme/` |
 | `icons.svg` (Lucide), `fonts/` (Cabin), `img/` (Pegasus ESU logos) | `/assets/theme/` |
+| `version.js` (written by `pegasus-theme`) | `/assets/theme/`: `THEME_VERSION`, for a service worker's cache name |
 | `pegasus-website-theme/shell-test` | the checks a project runs from `test/theme.test.js` |
 
 ## Release a change

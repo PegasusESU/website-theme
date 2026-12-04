@@ -1,0 +1,78 @@
+// Patterns more than one tool needs: a dropdown menu, a bar for unsaved or unpublished changes,
+// and a list of a page's parts down the side. Their styles are in styles.css. Part of website-theme.
+import { h, put } from './ui.js';
+
+/**
+ * A button that shows a list of actions. `items` are { label, onclick, danger }, with null for a
+ * divider. Pass the same `keep` set when redrawing, and an open menu stays open.
+ */
+export function menu(label, items, keep = new Set()) {
+  const box = h('div.menu');
+  const list = h('div.menu-list', { role: 'menu', hidden: true });
+  const toggle = h('button.btn.small.menu-btn', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, label);
+  const outside = (e) => {
+    // A redrawn-away copy just stops listening; the new copy carries on.
+    if (!box.isConnected) { document.removeEventListener('pointerdown', outside, true); return; }
+    if (!box.contains(e.target)) setOpen(false);
+  };
+  const keys = (e) => { if (e.key === 'Escape') { setOpen(false); toggle.focus(); } };
+  function setOpen(open, remember = true) {
+    list.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      if (remember) keep.add(label);
+      // It opens leftwards from the button's right edge; near the left of a phone, open rightwards.
+      list.classList.remove('from-left');
+      if (list.getBoundingClientRect().left < 8) list.classList.add('from-left');
+      document.addEventListener('pointerdown', outside, true);
+      box.addEventListener('keydown', keys);
+    } else {
+      if (remember) keep.delete(label);
+      document.removeEventListener('pointerdown', outside, true);
+      box.removeEventListener('keydown', keys);
+    }
+  }
+  toggle.addEventListener('click', () => setOpen(list.hidden));
+  // Drop dividers at the edges, and runs of them, left by actions that don't apply here.
+  const trimmed = items.filter((x, i) => x || (items[i - 1] && items.slice(i + 1).some(Boolean)));
+  for (const item of trimmed) {
+    if (!item) { list.append(h('hr.menu-divider')); continue; }
+    list.append(h('button.menu-item' + (item.danger ? '.danger' : ''), { type: 'button', role: 'menuitem',
+      onclick: () => { setOpen(false); item.onclick(); } }, item.label));
+  }
+  box.append(toggle, list);
+  // Reopened after a redraw. The old copy has gone from the page, so its listener is dropped too.
+  if (keep.has(label)) queueMicrotask(() => { if (box.isConnected) setOpen(true, false); });
+  return box;
+}
+
+/**
+ * A bar along the bottom of the screen while there is something to save or publish. Put `el` on
+ * the page, call show(message, ...buttons) or hide(), and hide() when leaving the page.
+ */
+export function saveBar(label = 'Unsaved changes') {
+  const el = h('div.save-bar', { role: 'region', 'aria-label': label, hidden: true });
+  return {
+    el,
+    show(message, ...actions) {
+      el.hidden = false;
+      document.body.classList.add('has-save-bar');
+      put(el, h('div.save-bar-in', h('p.grow', message), actions));
+    },
+    hide() {
+      el.hidden = true;
+      document.body.classList.remove('has-save-bar');
+      put(el);
+    },
+  };
+}
+
+/**
+ * The list for a .side-nav: `parts` are { id, name, items: [[id, name]] }; `go(part, item)` is
+ * called when one is chosen. On a phone it becomes a row of pills.
+ */
+export function sideNav(parts, current, go) {
+  return h('ul.side-parts', parts.map((p) => h('li' + (p.id === current ? '.current' : ''),
+    h('button.side-part', { type: 'button', 'aria-current': p.id === current ? 'page' : null, onclick: () => go(p.id) }, p.name),
+    p.items?.length ? h('ul.side-items', p.items.map(([id, name]) => h('li', h('button', { type: 'button', onclick: () => go(p.id, id) }, name)))) : null)));
+}

@@ -2,3 +2,5 @@
 node_modules/
 .wrangler/
 .dev.vars
+# Copied from the theme by `pegasus-theme`; the version in package.json is the theme.
+public/assets/theme/

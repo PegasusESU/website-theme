@@ -1,2 +1,2 @@
-/* This tool's own rules. Shared styles are in styles.css (from website-theme): leave that file as it is.
+/* This tool's own rules. Shared styles are in theme/styles.css (from website-theme): leave that file as it is.
    Use the colour roles (--panel, --text, --accent, …) so light and dark both work. */

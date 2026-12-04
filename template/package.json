@@ -8,11 +8,16 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "postinstall": "pegasus-theme",
+    "predev": "pegasus-theme",
     "dev": "wrangler dev",
+    "pretest": "pegasus-theme",
     "test": "node --test test/*.test.js",
+    "predeploy": "pegasus-theme",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
+    "pegasus-website-theme": "github:PegasusESU/website-theme#v1.1.0",
     "wrangler": "^4.160.1"
   }
 }

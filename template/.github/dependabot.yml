@@ -1,7 +1,13 @@
-# From website-theme: `npm run update` there replaces this file.
+# Checks daily. A new version of pegasus-website-theme arrives as a pull request: merge it,
+# then npm install, npm test, check the pages and npm run deploy.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: daily
+    # Dependabot otherwise waits a few days after a release. The theme is ours: take it at once.
+    cooldown:
+      default-days: 3
+      exclude:
+        - pegasus-website-theme

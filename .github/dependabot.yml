@@ -1,7 +1,7 @@
 # Daily, so projects made from the starter get new versions without a wait.
 version: 2
 updates:
-  # lucide-static (the icons). After merging: npm install, npm run icons, npm test, commit, npm run update -- --all
+  # lucide-static (the icons). After merging: npm install, npm run icons, npm test, then release (see README).
   - package-ecosystem: npm
     directory: /
     schedule:

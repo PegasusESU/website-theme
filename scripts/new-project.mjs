@@ -7,7 +7,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameS
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { FOCUS, LAYOUTS, ROOT, TEMPLATE, filesUnder, stamp } from './theme.mjs';
+import { FOCUS, LAYOUTS, NAME, ROOT, TEMPLATE, filesUnder, saveSettings, spec } from './theme.mjs';
 
 const TEXT = /(\.(html|js|json|jsonc|md|webmanifest|yml)|_headers|_gitignore)$/;
 
@@ -29,11 +29,14 @@ export function clash(subdomain, projects) {
 
 const html = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/** The page heading: the title with its last word in a <span>, shown in purple. A closing emoji stays outside it. */
+/**
+ * The page heading: the title with its last word in a <span>, shown in purple. A one-word title keeps
+ * the heading colour, and a closing emoji stays outside the span.
+ */
 export function headingHtml(title) {
   const words = title.trim().split(/\s+/);
-  let last = words.findLastIndex((w) => /[\p{L}\p{N}]/u.test(w));
-  if (last < 0) last = words.length - 1;
+  const real = words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const last = real > 1 ? words.findLastIndex((w) => /[\p{L}\p{N}]/u.test(w)) : -1;
   return words.map((w, i) => (i === last ? `<span>${html(w)}</span>` : html(w))).join(' ');
 }
 
@@ -59,9 +62,10 @@ export function newProject({ subdomain, title, description, short, eyebrow, layo
   }
   // template/package.json carries a valid stand-in name, so Dependabot can read it.
   const manifest = join(target, 'package.json');
-  writeFileSync(manifest, JSON.stringify({ ...JSON.parse(readFileSync(manifest, 'utf8')), name: values.WORKER }, null, 2) + '\n');
+  const pkg = JSON.parse(readFileSync(manifest, 'utf8'));
+  writeFileSync(manifest, JSON.stringify({ ...pkg, name: values.WORKER, devDependencies: { ...pkg.devDependencies, [NAME]: spec() } }, null, 2) + '\n');
   renameSync(join(target, '_gitignore'), join(target, '.gitignore'));
-  stamp(target, { layout, focus });
+  saveSettings(target, { layout, focus });
   return target;
 }
 

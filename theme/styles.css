@@ -1,8 +1,8 @@
 /* Pegasus ESU tools design system (website-theme): Scouts colours and Cabin.
    Light by default, with a dark theme (data-theme="dark" on <html>, set by theme.js from the
    footer switch or the device setting). Every colour below is a role, so both themes are covered.
-   Shared by every Pegasus ESU tool: put a tool's own rules in app.css, not here, so this file
-   can be replaced with a newer copy from website-theme/template/public/assets/styles.css. */
+   Shared by every Pegasus ESU tool, and copied into each from the pegasus-website-theme package:
+   change it in website-theme, and put a tool's own rules in its app.css. */
 @font-face { font-family: "Cabin"; src: url("fonts/Cabin-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Cabin"; src: url("fonts/Cabin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Cabin"; src: url("fonts/Cabin-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
@@ -98,7 +98,7 @@ h3 { font-weight: 800; font-size: 15px; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---- Lucide icons: <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg> ---- */
+/* ---- Lucide icons: <svg class="icon" aria-hidden="true"><use href="/assets/theme/icons.svg#plus"/></svg> ---- */
 .icon { display: inline-block; flex: none; width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon.lg { width: 1.5em; height: 1.5em; }
 .icon-btn .icon { width: 20px; height: 20px; }
@@ -304,8 +304,68 @@ dialog.dialog::backdrop { background: rgba(10, 5, 20, 0.5); }
 .theme-options input:checked + span { background: var(--scout-purple); color: var(--white); }
 .theme-options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Which release is running (filled in by footer.js from /api/version). */
-.sitefoot-version { flex-basis: 100%; font-size: 11px; color: var(--muted); opacity: 0.85; }
+.sitefoot-version { display: flex; flex-wrap: wrap; gap: 4px 16px; flex-basis: 100%; font-size: 11px; color: var(--muted); opacity: 0.85; }
 .sitefoot-version:empty { display: none; }
+
+/* ---- Selects: Safari draws them at its own height unless they lose the native look, so they
+   get a drawn arrow and the same height as the text boxes. ---- */
+select.input, .field select { -webkit-appearance: none; appearance: none; height: 42px; padding-right: 34px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+
+/* Stat tiles used as filter buttons. */
+button.flag { cursor: pointer; }
+.flag[aria-pressed="true"] { border-color: var(--accent); }
+
+/* ---- Dropdown menu (menu() in patterns.js): a button, and a floating list shown while open ---- */
+.menu { position: relative; display: inline-block; }
+.menu-btn::after { content: " \25BE"; font-size: 0.85em; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 200px; display: flex; flex-direction: column; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.menu-list[hidden] { display: none; }
+.menu-list.from-left { right: auto; left: 0; }
+.menu-item { font: inherit; text-align: left; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--text); cursor: pointer; white-space: nowrap; }
+.menu-item:hover, .menu-item:focus { background: var(--wash); }
+.menu-item.danger { color: var(--danger); }
+.menu-divider { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
+
+/* ---- Save or publish bar (saveBar() in patterns.js) ---- */
+.save-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--panel); border-top: 2px solid var(--accent); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12); }
+.save-bar[hidden] { display: none; }
+.save-bar-in { max-width: var(--page-width); margin: 0 auto; padding: 0 8px; display: flex; align-items: center; justify-content: flex-end; gap: 8px 12px; flex-wrap: wrap; }
+.save-bar-in p { margin: 0; }
+body.has-save-bar { padding-bottom: 84px; }
+
+/* ---- A page's parts down the side (sideNav() in patterns.js), the chosen one on the right ---- */
+.side-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+.side-nav { position: sticky; top: 12px; }
+.side-parts, .side-items { list-style: none; margin: 0; padding: 0; }
+.side-parts { display: flex; flex-direction: column; gap: 4px; }
+.side-nav button { display: block; width: 100%; text-align: left; font: inherit; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+.side-part { padding: 9px 12px; font-weight: 800; color: var(--ink); }
+.side-part:hover, .side-items button:hover { background: var(--wash); }
+.current > .side-part { background: var(--tint); color: var(--tint-ink); }
+.side-items { margin: 2px 0 6px 12px; padding-left: 10px; border-left: 2px solid var(--line); }
+.side-items button { padding: 5px 10px; font-size: 14px; color: var(--muted); }
+.current .side-items { border-left-color: var(--accent); }
+.current .side-items button { color: var(--text); }
+.side-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.side-title { display: flex; flex-direction: column; gap: 4px; padding: 0 4px; }
+.side-title h2 { font-size: 22px; }
+/* A mobile-layout page is too narrow for two columns, at any screen size. */
+:root[data-layout="mobile"] .side-layout { grid-template-columns: minmax(0, 1fr); }
+:root[data-layout="mobile"] .side-nav { position: static; }
+:root[data-layout="mobile"] .side-parts { flex-direction: row; overflow-x: auto; }
+:root[data-layout="mobile"] .side-items { display: none; }
+@media (max-width: 760px) {
+  .side-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .side-nav { position: static; }
+  .side-parts { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+  .side-parts > li { flex: none; }
+  .side-nav .side-part { white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; background: var(--panel); }
+  .side-nav .current > .side-part { border-color: var(--accent); background: var(--tint); }
+  .side-items { display: none; }
+  .save-bar-in .btn { flex: 1 1 auto; }
+}
 
 /* ---- Privacy policy and other long text ---- */
 .legal-page { max-width: min(940px, var(--page-width)); }

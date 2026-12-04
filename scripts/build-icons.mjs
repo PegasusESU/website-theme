@@ -1,10 +1,10 @@
-// Builds template/public/assets/icons.svg: one <symbol> per Lucide icon in ICONS below.
-// Pages use them as <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg>,
-// or icon('plus') from assets/js/ui.js. The sprite is served from the site itself, so the
+// Builds theme/icons.svg: one <symbol> per Lucide icon in ICONS below.
+// Pages use them as <svg class="icon" aria-hidden="true"><use href="/assets/theme/icons.svg#plus"/></svg>,
+// or icon('plus') from assets/theme/ui.js. The sprite is served from the site itself, so the
 // Content-Security-Policy ('self' only) needs no change.
 //
 // To add an icon: find its name at https://lucide.dev/icons, add it here, run `npm run icons`.
-// A project made earlier can rerun this with --out <its public/assets/icons.svg>.
+// Projects get it with the next version of the theme.
 
 import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -42,7 +42,7 @@ export function buildSprite(names = ICONS) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--out');
-  const out = i > -1 ? resolve(process.argv[i + 1]) : join(root, 'template', 'public', 'assets', 'icons.svg');
+  const out = i > -1 ? resolve(process.argv[i + 1]) : join(root, 'theme', 'icons.svg');
   writeFileSync(out, buildSprite());
   copyFileSync(join(root, 'node_modules', 'lucide-static', 'LICENSE'), join(dirname(out), 'icons.LICENSE'));
   console.log(`Wrote ${ICONS.length} icons to ${out}`);

@@ -1,6 +1,7 @@
 # Pegasus ESU website theme
 
-The starter every new Pegasus ESU tool begins from: a Cloudflare Worker with the purple app bar, the Pegasus ESU
+The shared look of every Pegasus ESU tool, installed from this repository as the npm package
+`pegasus-website-theme`, and the starter every new Pegasus ESU tool begins from: a Cloudflare Worker with the purple app bar, the Pegasus ESU
 footer, light, dark and auto appearance, the Cabin font, [Lucide](https://lucide.dev/icons) icons and a version line.
 
 ## Start a project
@@ -40,9 +41,9 @@ optional (`--eyebrow`; leave it out for none):
 | `mobile` | 608px | Forms mostly filled in on phones |
 
 `--focus on` (default) makes the heading's last word purple; `--focus off` gives it the same colour as the rest of the
-heading. Keep the `<span>` either way.
+heading. Keep the `<span>` either way. A one-word heading has no `<span>` and stays the heading colour.
 
-Both are saved in `theme.json`. To change one, edit that file, commit, and run `npm run update -- ../<project>`. Pages
+Both are saved in the project's `theme.json`. To change one, edit that file and run `npx pegasus-theme` there. Pages
 a Worker builds itself need `data-layout` and `data-focus` set on their `<html>` tag by hand.
 
 ## Option cards
@@ -58,35 +59,52 @@ JavaScript is needed.
 </fieldset>
 ```
 
-## Projects update straight away
+## Scripts for pages built in JavaScript
 
-**When the theme changes, every project that uses it is updated in the same piece of work.** Don't wait for a bug to
-turn up in a project.
+From `/assets/theme/ui.js`: `h`, `put`, `append`, `icon`, `pageHead`, `field`, `chips`, `input`, `textarea`, `select`,
+`dialog`, `confirmDialog`, `toast`. From `/assets/theme/patterns.js`:
 
-```bash
-npm test
-# commit the theme change, then:
-npm run update -- --all
+| Pattern | Use |
+| --- | --- |
+| `menu(label, items)` | A button with a dropdown list of actions |
+| `saveBar()` | A bar along the bottom while there is something to save or publish: `.el`, `.show(message, ...buttons)`, `.hide()` |
+| `sideNav(parts, current, go)` | A page's parts down the side, pills on a phone: put it in `.side-layout > .side-nav`, content in `.side-main` |
+
+## How a project gets the theme
+
+The theme is a dependency, pinned to a version tag:
+
+```json
+"devDependencies": { "pegasus-website-theme": "github:PegasusESU/website-theme#v1.1.0" }
 ```
 
-Then in each updated project: `npm test`, check the pages in light and dark, commit and deploy.
+The `pegasus-theme` command copies it into `public/assets/theme/` and puts the `theme.json` settings on each page.
+Projects run it after `npm install` and before `dev`, `test` and `deploy`. That folder is not committed, so changing the
+version in `package.json` is the whole update. The files that stay the project's own are its pages, `app.css`,
+`app.js`, `src/`, `_headers` and `wrangler.jsonc`.
 
-`update` replaces the theme's own files (`THEME_FILES` in `scripts/theme.mjs`): styles, `theme.js`, `footer.js`,
-`ui.js`, icons, fonts, logos, the shared tests and the Dependabot config. It skips a project with uncommitted changes.
-`theme.json` in each project records the version and commit it has.
+| What the package gives | Where it lands |
+| --- | --- |
+| `styles.css`, `theme.js`, `footer.js`, `ui.js`, `patterns.js` | `/assets/theme/` |
+| `icons.svg` (Lucide), `fonts/` (Cabin), `img/` (Pegasus ESU logos) | `/assets/theme/` |
+| `pegasus-website-theme/shell-test` | the checks a project runs from `test/theme.test.js` |
 
-It leaves the files a project makes its own: `_headers`, `src/`, `wrangler.jsonc`, `package.json`, and the HTML pages, apart
-from setting `data-layout` and `data-focus` on their `<html>` tag.
-If a change here affects those (such as the header or footer markup), make the same change in each project by hand.
+## Release a change
 
-## Dependabot
+1. Make the change, `npm test`, and look it over with `npm run preview`.
+2. Raise `version` in `package.json`, and the tag in `template/package.json` to match. Commit.
+3. `git tag v<version> && git push origin main v<version>`
+4. **Update every project straight away**: `npm run update -- --all`, then in each: `npm test`, check the pages in
+   light and dark, commit and deploy. Don't wait for a bug to turn up.
 
-Checks daily, here (Lucide, and the wrangler version new projects start with) and in each project. After merging a
-Lucide update here: `npm install && npm run icons && npm test`, commit, then update the projects.
+Dependabot checks each project daily and opens a pull request for a new version, which catches any project the step
+above missed (for instance one not checked out on this computer). If a change affects files a project owns (such as
+the header or footer markup), make that change in each project by hand.
 
 ## Icons
 
-Add the name to `ICONS` in `scripts/build-icons.mjs`, run `npm run icons`, commit, then `npm run update -- --all`.
+Add the name to `ICONS` in `scripts/build-icons.mjs`, run `npm run icons`, then release. Dependabot also checks Lucide
+daily here: after merging its update, `npm install && npm run icons && npm test`, then release.
 
 ## Look it over
 
@@ -94,5 +112,4 @@ Add the name to `ICONS` in `scripts/build-icons.mjs`, run `npm run icons`, commi
 
 ## Licences
 
-Lucide: ISC (`template/public/assets/icons.LICENSE`). Cabin: SIL Open Font License
-(`template/public/assets/fonts/OFL.txt`).
+Lucide: ISC (`theme/icons.LICENSE`). Cabin: SIL Open Font License (`theme/fonts/OFL.txt`).

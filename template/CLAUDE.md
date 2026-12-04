@@ -3,8 +3,8 @@
 Made from the Pegasus ESU `website-theme` (see theme.json). Deploys to {{SUBDOMAIN}}.pegasusesu.org.uk on
 Cloudflare account `6670abe35f0ade989bbb17adeb7213e2`.
 
-- **Take theme updates straight away** (`npm run update -- --all` in `../website-theme`), then test, commit and deploy.
-  Don't wait for a bug to be found.
-- Don't edit the theme's files here (listed in `website-theme/scripts/theme.mjs`): change them there and update.
+- The look comes from the `pegasus-website-theme` dependency. **Take new versions straight away** (Dependabot's pull
+  request, or `npm run update -- --all` in `../website-theme`), then test, commit and deploy.
+- Don't edit `public/assets/theme/`: it is copied from the dependency and not committed. Change it in `website-theme`.
 - This tool's styles go in `public/assets/app.css`.
 - Keep the app bar, footer and appearance switch.

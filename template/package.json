@@ -1,0 +1,18 @@
+{
+  "name": "pegasus-tool",
+  "version": "0.1.0",
+  "description": "{{DESCRIPTION}}",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.160.1"
+  }
+}

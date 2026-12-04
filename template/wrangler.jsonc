@@ -1,0 +1,27 @@
+// Cloudflare Workers config for a Pegasus ESU tool (from website-theme).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "{{WORKER}}",
+  // The Pegasus ESU Cloudflare account, which holds pegasusesu.org.uk. The same for every tool.
+  "account_id": "6670abe35f0ade989bbb17adeb7213e2",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [
+    { "pattern": "{{SUBDOMAIN}}.pegasusesu.org.uk", "custom_domain": true }
+  ],
+  // Only reachable through the address above.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Gives the Worker its deployment id and time, shown in the page footer.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  // `npm run dev` only.
+  "dev": { "port": 8787 },
+  // Keep anything set in the dashboard when deploying.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

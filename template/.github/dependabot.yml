@@ -1,0 +1,7 @@
+# From website-theme: `npm run update` there replaces this file.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily

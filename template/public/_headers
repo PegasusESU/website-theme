@@ -1,0 +1,14 @@
+# Cloudflare static assets: the same protections the Worker puts on its own responses (src/worker.js).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  # Keeps the tool out of search engines. Remove (and the robots meta tag) for a public page.
+  X-Robots-Tag: noindex, nofollow
+
+# Checked for changes on every load, so a new release is picked up straight away.
+/assets/*
+  Cache-Control: no-cache

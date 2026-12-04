@@ -1,0 +1,20 @@
+{
+  "name": "pegasus-website-theme",
+  "version": "1.0.0",
+  "description": "The starter every Pegasus ESU tool begins from: Cloudflare Worker, app bar, footer, light and dark mode, Lucide icons.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "new": "node scripts/new-project.mjs",
+    "update": "node scripts/update-project.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.87.0"
+  }
+}

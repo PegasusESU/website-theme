@@ -59,7 +59,7 @@ Side-by-side differences: [code-diff.html](code-diff.html). The same as a patch:
 
 ## Size of the change
 
-${git(project, 'diff', '--no-renames', '--shortstat', ...range).toString().trim()}
+${git(project, 'diff', '-M', '--shortstat', ...range).toString().trim()}
 
 ## Lines of script and style in the files that changed
 

@@ -64,6 +64,9 @@ Run these from `website-theme`. `<project>` is the worktree, `<out>` is `screens
 | `npm run code-compare -- <project> <out> [--notes notes.md]` | Line counts, side-by-side differences and a patch |
 | `npm run upgrade-check -- <project> <out>/upgrade --config <config.mjs>` | An existing user's browser going from old to new, then offline |
 
+An `act` step written for the new design can fail on the old version: `compare.html` then shows "(no before
+screenshot)" and `shots` exits with an error. That's expected.
+
 The screenshot config lists the project's pages. Copy `examples/migrate/risks/shots.config.mjs`; `seed.mjs` beside it
 shows how to make made-up data through the local API. A page that needs a different signed-in person (such as a review
 link) needs a second run with that `DEV_USER_EMAIL`. The tools use the Chrome on this computer; run `npm install` in

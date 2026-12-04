@@ -17,6 +17,7 @@ mkdirSync(out, { recursive: true });
 const { chromium, options } = await chrome();
 const browser = await chromium.launch(options);
 const problems = [];
+let taken = 0;
 for (const s of list) {
   const ctx = await browser.newContext({ viewport: s.size, colorScheme: s.scheme, serviceWorkers: 'block', locale: 'en-GB' });
   try {
@@ -32,6 +33,7 @@ for (const s of list) {
     const path = join(out, s.file + '.png');
     if (s.viewport) await page.screenshot({ path });
     else await page.screenshot({ path, fullPage: true, clip: { x: 0, y: 0, width: s.size.width, height: Math.min(height, s.max || 1900) } });
+    taken++;
     if (over > 1) problems.push(`${s.file}: the page scrolls sideways by ${over}px`);
   } catch (e) {
     problems.push(`${s.file}: ${e.message.split('\n')[0]}`);
@@ -39,6 +41,6 @@ for (const s of list) {
   await ctx.close();
 }
 await browser.close();
-console.log(`${list.length} pictures in ${out}`);
+console.log(`${taken} of ${list.length} pictures taken, in ${out}`);
 console.log(problems.length ? problems.join('\n') : 'No console errors or sideways scrolling.');
 if (problems.length) process.exitCode = 1;

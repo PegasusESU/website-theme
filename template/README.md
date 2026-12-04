@@ -22,6 +22,11 @@ npm run deploy    # publishes to {{SUBDOMAIN}}.pegasusesu.org.uk
 - `src/worker.js`: the API, under `/api/`.
 - `public/privacy.html`: **fill in the bracketed parts before the first deploy.**
 
+## Design
+
+Choose design elements from the theme's
+[COMPONENTS.md](https://github.com/PegasusESU/website-theme/blob/main/COMPONENTS.md).
+
 ## Icons
 
 [Lucide](https://lucide.dev/icons), from the theme's sprite:

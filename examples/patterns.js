@@ -1,5 +1,5 @@
 // Live versions of the shared patterns, for npm run preview.
-import { h, pageHead, put } from '/assets/theme/ui.js';
+import { confirmDialog, h, pageHead, put, toast } from '/assets/theme/ui.js';
 import { menu, saveBar, sideNav } from '/assets/theme/patterns.js';
 
 const bar = saveBar();
@@ -17,3 +17,8 @@ const draw = (part) => {
   put(document.getElementById('side-main'), h('div.side-title', h('h2', PARTS.find((p) => p.id === part).name)), h('section.panel', pageHead('One-word', h('p.lede', 'A single word keeps the heading colour.')), pageHead('Two words')));
 };
 draw('group');
+
+document.getElementById('dialog-demo').addEventListener('click', async () => {
+  if (await confirmDialog('Delete this?', 'It can’t be brought back.', { ok: 'Delete', danger: true })) toast('Deleted.', 'ok');
+});
+document.getElementById('toast-demo').addEventListener('click', () => toast('Saved.', 'ok'));

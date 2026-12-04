@@ -20,6 +20,13 @@ that a folder beside this one already uses. (It can't see Workers that aren't ch
 | Domain `pegasusesu.org.uk` | Title, short name, eyebrow, description, layout, focus |
 | Header, footer, appearance switch, styles, icons, security headers | The page contents, `app.css`, `app.js`, the API, the app icon |
 
+## Guides
+
+| File | For |
+| --- | --- |
+| [COMPONENTS.md](COMPONENTS.md) | Choosing design elements: what to use when |
+| [MIGRATING.md](MIGRATING.md) | Moving an existing project onto the theme, with the checking tools and how a release is run |
+
 ## Page opening and layout
 
 Every page opens with a large heading, its last word in purple (unless `--focus off`), and a description. An eyebrow above the heading is
@@ -94,7 +101,7 @@ version in `package.json` is the whole update. The files that stay the project's
 
 1. Make the change, `npm test`, and look it over with `npm run preview`.
 2. Raise `version` in `package.json`, and the tag in `template/package.json` to match. Commit.
-3. `git tag v<version> && git push origin main v<version>`
+3. `git tag v<version> && git push origin main v<version>` (some projects deploy on push: see MIGRATING.md)
 4. **Update every project straight away**: `npm run update -- --all`, then in each: `npm test`, check the pages in
    light and dark, commit and deploy. Don't wait for a bug to turn up.
 

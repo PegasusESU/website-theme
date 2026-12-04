@@ -12,10 +12,16 @@
     "update": "node scripts/update-project.mjs",
     "icons": "node scripts/build-icons.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "shots": "node scripts/migrate/shots.mjs",
+    "compare": "node scripts/migrate/compare.mjs",
+    "classes": "node scripts/migrate/classes.mjs",
+    "code-compare": "node scripts/migrate/code-compare.mjs",
+    "upgrade-check": "node scripts/migrate/upgrade.mjs"
   },
   "devDependencies": {
-    "lucide-static": "^1.87.0"
+    "lucide-static": "^1.87.0",
+    "playwright-core": "^1.65.2"
   },
   "exports": {
     "./shell-test": "./lib/shell-test.mjs",

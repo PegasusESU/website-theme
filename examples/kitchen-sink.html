@@ -24,7 +24,7 @@
     <nav class="appnav" aria-label="Main">
       <a href="/" aria-current="page">Home</a>
     </nav>
-    <div class="appbar-actions"></div>
+    <div class="appbar-actions"><button class="sync" type="button">Saved</button><button class="sync waiting" type="button">Waiting</button><button class="sync problem" type="button">Problem</button></div>
   </header>
 
   <main id="view" class="workspace" tabindex="-1">
@@ -68,6 +68,13 @@
       <h2>Dropdown menu and save bar</h2>
       <div class="row" id="menu-demo"></div>
       <label class="field"><span class="field-label">A select</span><select><option>Any section</option><option>Scouts</option></select></label>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Tabs, details and messages</h2><button class="btn btn-quiet small" type="button">Quiet</button></div>
+      <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Upcoming</button><button type="button" role="tab" aria-selected="false">Past</button></div>
+      <dl class="kv"><dt>Where</dt><dd>Scout HQ</dd><dt>When</dt><dd>12 December 2026</dd></dl>
+      <details class="more"><summary>More about this</summary><p class="hint">Detail that most people don’t need.</p></details>
+      <div class="row"><button class="btn small" type="button" id="dialog-demo">Ask first</button><button class="btn small" type="button" id="toast-demo">Show a message</button></div>
     </section>
     <div class="side-layout"><nav class="side-nav" id="side-demo" aria-label="Parts"></nav><div class="side-main" id="side-main"></div></div>
     <div id="bar-demo"></div>

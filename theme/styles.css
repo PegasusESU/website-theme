@@ -294,9 +294,10 @@ dialog.dialog::backdrop { background: rgba(10, 5, 20, 0.5); }
 .pegasus-foot a:hover { text-decoration: underline; }
 .pegasus-foot .logo-dark, [data-theme="dark"] .pegasus-foot .logo-light { display: none; }
 [data-theme="dark"] .pegasus-foot .logo-dark { display: block; }
-.theme-switch { display: flex; align-items: center; gap: 10px; margin: 0 0 0 auto; padding: 0; border: 0; min-width: 0; }
-.theme-switch legend { float: left; padding: 0; margin-right: 10px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 30px; }
-.theme-options { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--wash); border: 1px solid var(--line); }
+/* Not a flex box: Safari then draws the legend on a line of its own. Both parts float instead. */
+.theme-switch { display: flow-root; margin: 0 0 0 auto; padding: 0; border: 0; min-width: 0; }
+.theme-switch legend { float: left; padding: 0; margin-right: 10px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 36px; }
+.theme-options { float: left; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--wash); border: 1px solid var(--line); }
 .theme-options label { flex: 1; position: relative; cursor: pointer; }
 .theme-options input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
 .theme-options span { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 4px 10px; border-radius: 999px; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }

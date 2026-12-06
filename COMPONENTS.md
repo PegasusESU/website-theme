@@ -87,6 +87,30 @@ values, so dark mode keeps working: `--ground`, `--panel`, `--wash`, `--tint`, `
 `--muted`, `--line`, `--field-line`, `--accent`, `--on-accent`, `--danger`, and the pairs `--red-wash`/`--red-ink`,
 `--amber-wash`/`--amber-ink`, `--green-wash`/`--green-ink`, `--teal-wash`/`--teal-ink`.
 
+## Spacing
+
+A **4px base**. Every padding, margin and gap is one of these steps (or 0, or a 1 to 3px hairline), as the tokens
+`--space-1` 4, `--space-2` 8, `--space-3` 12, `--space-4` 16, `--space-5` 20, `--space-6` 24, `--space-8` 32,
+`--space-10` 40, `--space-12` 48, `--space-16` 64. Use the token in a project's own styles; `test/spacing.test.mjs` fails
+on any other pixel value in the theme.
+
+| Where | Step |
+| --- | --- |
+| Icon to its text, label to its input | 4 |
+| Between elements inside one component (button groups, badges, fields in a form, a card's lines) | 8, or 16 between form fields (`.fields` and `.panel` use 16) |
+| Padding inside a card, list item or panel | 16 (panels use 20 to 24) |
+| Objects in the same container, and sections on a phone | 16 to 24 |
+| Between sections on a wide screen | 32 to 48 |
+
+Closer things belong together: the smaller the gap, the more related the items look, so a label sits nearer its input
+than the field above it. Name the step, not the pixels (`--space-4`, not `16px`), so a value can change in one place.
+The steps are the multiples of 4 up to 32, then 40, 48 and 64. Keep to them: two near-equal values (20 and 24, say)
+make a layout look uneven rather than different, so prefer 16 or 24 and use 20 only where a panel already does.
+
+Laying out a form: use `<form class="panel">` (a column with a 16px gap), with `.field` for each input and `.fields`
+for two side by side. Never invent a layout class; a `<form>` with bare fields has no gap at all. Start with more
+space than you need and take it away, rather than the reverse.
+
 ## Icons
 
 Lucide only: `icon('plus')`, or `<svg class="icon" aria-hidden="true"><use href="/assets/theme/icons.svg#plus"/></svg>`.

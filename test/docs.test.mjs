@@ -22,6 +22,6 @@ test('every function and colour COMPONENTS.md names is in the theme', async () =
   for (const s of spans) {
     const fn = s.match(/^(\w+)\(/);
     if (fn) assert.match(source, new RegExp(`export (async )?(function ${fn[1]}\\b|const ${fn[1]}\\b)`), fn[1]);
-    for (const [colour] of s.matchAll(/--[a-z][a-z-]*[a-z]/g)) if (!s.startsWith('npm ') && !s.startsWith('--strip')) assert.ok(css.includes(`${colour}:`), colour);
+    for (const [colour] of s.matchAll(/--[a-z][a-z0-9-]*[a-z0-9]/g)) if (!s.startsWith('npm ') && !s.startsWith('--strip')) assert.ok(css.includes(`${colour}:`), colour);
   }
 });

@@ -6,6 +6,7 @@ ones are made from. See README.md.
 - **Designing a page or part of one: choose from COMPONENTS.md first**, and add new shared components to it.
 - **Moving an existing project onto the theme: follow MIGRATING.md**, including how the work is run and approved.
 
+- **Signing people in: SIGNIN.md** (`lib/signin.mjs`, which must use Web APIs only).
 - New Pegasus ESU projects are made with `npm run new -- <subdomain> "<Title>"`; don't copy an older project.
 - Every project uses Cloudflare account `6670abe35f0ade989bbb17adeb7213e2` and the domain `pegasusesu.org.uk`.
 - Projects depend on a version tag of this repository. Release a change by raising the version (here and in

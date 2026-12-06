@@ -1,0 +1,10 @@
+// Local only: see worker.js.
+{
+  "name": "signin-example",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "services": [{ "binding": "AUTH", "service": "auth", "entrypoint": "AuthService", "props": { "app": "testapp" } }],
+  "vars": { "AUTH_ORIGIN": "http://localhost:8787" },
+  "dev": { "port": 8790, "host": "localhost:8790", "inspector_port": 9231 }
+}

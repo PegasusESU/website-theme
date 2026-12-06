@@ -11,6 +11,8 @@ npm install
 npm run new -- kit-hire "Kit hire" --layout mobile --eyebrow "For Explorers" --description "Borrow and return unit kit."
 ```
 
+Add `--signin` for a tool people sign in to ([SIGNIN.md](SIGNIN.md)).
+
 That makes `../kit-hire`, which deploys to **kit-hire.pegasusesu.org.uk**. It refuses a subdomain or Worker name
 that a folder beside this one already uses. (It can't see Workers that aren't checked out here.)
 
@@ -25,6 +27,7 @@ that a folder beside this one already uses. (It can't see Workers that aren't ch
 | File | For |
 | --- | --- |
 | [COMPONENTS.md](COMPONENTS.md) | Choosing design elements: what to use when |
+| [SIGNIN.md](SIGNIN.md) | Signing people in with auth.pegasusesu.org.uk |
 | [MIGRATING.md](MIGRATING.md) | Moving an existing project onto the theme, with the checking tools and how a release is run |
 
 ## Page opening and layout
@@ -82,7 +85,7 @@ From `/assets/theme/ui.js`: `h`, `put`, `append`, `icon`, `pageHead`, `field`, `
 The theme is a dependency, pinned to a version tag:
 
 ```json
-"devDependencies": { "pegasus-website-theme": "github:PegasusESU/website-theme#v1.1.0" }
+"devDependencies": { "pegasus-website-theme": "github:PegasusESU/website-theme#v1.2.0" }
 ```
 
 The `pegasus-theme` command copies it into `public/assets/theme/` and puts the `theme.json` settings on each page.
@@ -96,6 +99,7 @@ version in `package.json` is the whole update. The files that stay the project's
 | `icons.svg` (Lucide), `fonts/` (Cabin), `img/` (Pegasus ESU logos) | `/assets/theme/` |
 | `version.js` (written by `pegasus-theme`) | `/assets/theme/`: `THEME_VERSION`, for a service worker's cache name |
 | `pegasus-website-theme/shell-test` | the checks a project runs from `test/theme.test.js` |
+| `pegasus-website-theme/signin` | signing in, for a Worker ([SIGNIN.md](SIGNIN.md)) |
 
 ## Release a change
 

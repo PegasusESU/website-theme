@@ -24,6 +24,7 @@ bar, footer and appearance switch. In a page built by script, use `pageHead()`.
 | Move between the tool's main areas | `.appnav` links, `aria-current="page"` on the current one | Three or more get their own row on a phone |
 | Switch what the whole tool shows (which group) | `.appbar-select` | |
 | Show whether work is saved | `.sync`, with `.waiting` or `.problem` | In `.appbar-actions` |
+| Sign in, reach account settings or the admin pages | `.appbar-account` filled by `/assets/theme/account.js`, last in `.appbar-actions` | Silhouette signed out, initials signed in. Every tool with sign-in: [SIGNIN.md](SIGNIN.md) |
 | Switch between a few views of one page | `.tabs` | Style only: the page handles `aria-selected` |
 | Lay out a settings-like page with several parts | `sideNav()` in `.side-layout > .side-nav`, content in `.side-main` with a `.side-title` | Pills on a phone |
 | Tuck away detail most people skip | `details.more` | Not for menus of actions |

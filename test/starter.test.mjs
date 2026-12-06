@@ -59,6 +59,11 @@ test('a one-word title and a new layout pass the shared checks too', () => {
 test('a project with sign-in is wired up and passes the shared checks, which catch mistakes', () => {
   const projects = temp();
   const dir = newProject({ subdomain: 'kit-hire', title: 'Kit hire', signin: true, projects });
+  for (const page of ['index.html', 'privacy.html']) {
+    const html = readFileSync(join(dir, 'public', page), 'utf8');
+    assert.match(html, /id="appbar-account"/, page);
+    assert.match(html, /\/assets\/theme\/account\.js/, page);
+  }
   for (const file of filesUnder(dir).filter((f) => !/\.(png|woff2)$/.test(f))) assert.doesNotMatch(readFileSync(file, 'utf8'), /\{\{/, file);
   assert.match(read(dir, 'wrangler.jsonc'), /"props": \{ "app": "kit-hire" \}/);
   assert.match(read(dir, 'wrangler.jsonc'), /"run_worker_first": \["\/api\/\*", "\/auth\/\*"\]/);

@@ -85,7 +85,7 @@ From `/assets/theme/ui.js`: `h`, `put`, `append`, `icon`, `pageHead`, `field`, `
 The theme is a dependency, pinned to a version tag:
 
 ```json
-"devDependencies": { "pegasus-website-theme": "github:PegasusESU/website-theme#v1.2.0" }
+"devDependencies": { "pegasus-website-theme": "github:PegasusESU/website-theme#v1.3.0" }
 ```
 
 The `pegasus-theme` command copies it into `public/assets/theme/` and puts the `theme.json` settings on each page.

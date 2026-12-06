@@ -54,6 +54,11 @@ function addSignIn(target, worker) {
   // The Pegasus ESU sign-in. "app" is this tool's name in auth's src/clients.js.
   "services": [{ "binding": "AUTH", "service": "auth", "entrypoint": "AuthService", "props": { "app": "${worker}" } }]`);
   change('public/_headers', 'Referrer-Policy: no-referrer', 'Referrer-Policy: same-origin');
+  // The account button in the app bar, on every page.
+  for (const page of ['public/index.html', 'public/privacy.html']) {
+    change(page, '<div class="appbar-actions"></div>', '<div class="appbar-actions"><div class="appbar-account" id="appbar-account" hidden></div></div>');
+    change(page, '<script src="/assets/theme/footer.js"></script>', '<script src="/assets/theme/footer.js"></script>\n  <script type="module" src="/assets/theme/account.js"></script>');
+  }
   change('package.json', '"dev": "wrangler dev"', '"dev": "wrangler dev --var AUTH_ORIGIN:http://localhost:8787"');
   change('README.md', '## Where things go', `## Sign-in
 

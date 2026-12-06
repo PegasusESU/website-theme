@@ -96,11 +96,16 @@ on any other pixel value in the theme.
 
 | Where | Step |
 | --- | --- |
-| Label to its input, icon to its text | 4 |
-| Related items on one line (button groups, badges, chips) | 8 |
-| Fields in a form, items in a `.stack` or `.cards` list | 8 to 16 (`.fields`, `.panel` use 16) |
-| Inside a panel or card | 16 to 24 |
-| Between panels and sections | 16 to 32 |
+| Icon to its text, label to its input | 4 |
+| Between elements inside one component (button groups, badges, fields in a form, a card's lines) | 8, or 16 between form fields (`.fields` and `.panel` use 16) |
+| Padding inside a card, list item or panel | 16 (panels use 20 to 24) |
+| Objects in the same container, and sections on a phone | 16 to 24 |
+| Between sections on a wide screen | 32 to 48 |
+
+Closer things belong together: the smaller the gap, the more related the items look, so a label sits nearer its input
+than the field above it. Name the step, not the pixels (`--space-4`, not `16px`), so a value can change in one place.
+The steps are the multiples of 4 up to 32, then 40, 48 and 64. Keep to them: two near-equal values (20 and 24, say)
+make a layout look uneven rather than different, so prefer 16 or 24 and use 20 only where a panel already does.
 
 Laying out a form: use `<form class="panel">` (a column with a 16px gap), with `.field` for each input and `.fields`
 for two side by side. Never invent a layout class; a `<form>` with bare fields has no gap at all. Start with more

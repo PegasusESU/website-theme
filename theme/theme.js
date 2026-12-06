@@ -39,6 +39,32 @@
   document.addEventListener('change', function (e) {
     if (e.target && e.target.name === 'theme') set(e.target.value);
   });
+  // Groups of links in the app bar (.appnav-group): a button opens a list of links.
+  function closeGroups(except) {
+    var open = document.querySelectorAll('.appnav-trigger[aria-expanded="true"]');
+    for (var i = 0; i < open.length; i++) {
+      if (open[i].parentNode === except) continue;
+      open[i].setAttribute('aria-expanded', 'false');
+      open[i].nextElementSibling.hidden = true;
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.appnav-trigger') : null;
+    if (t) {
+      var menu = t.nextElementSibling;
+      var show = menu.hidden;
+      closeGroups(t.parentNode);
+      menu.hidden = !show;
+      t.setAttribute('aria-expanded', String(show));
+    } else {
+      closeGroups(null);
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.appnav-trigger[aria-expanded="true"]');
+    if (open) { closeGroups(null); open.focus(); }
+  });
   // Another tab changed it.
   window.addEventListener('storage', function (e) { if (e.key === KEY) apply(); });
 })();

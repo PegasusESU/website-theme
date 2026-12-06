@@ -22,6 +22,7 @@ bar, footer and appearance switch. In a page built by script, use `pageHead()`.
 | I need to… | Use | Notes |
 | --- | --- | --- |
 | Move between the tool's main areas | `.appnav` links, `aria-current="page"` on the current one | Three or more get their own row on a phone |
+| Six or more main areas | Group related links under a button: `.appnav-group` holding `button.appnav-trigger` and `.appnav-menu` (hidden) of links | The button is highlighted while a link inside is current; the group hides itself if all its links are hidden. Keep the first few areas as plain links |
 | Switch what the whole tool shows (which group) | `.appbar-select` | |
 | Show whether work is saved | `.sync`, with `.waiting` or `.problem` | In `.appbar-actions` |
 | Sign in, reach account settings or the admin pages | `.appbar-account` filled by `/assets/theme/account.js`, last in `.appbar-actions` | Silhouette signed out, initials signed in. Every tool with sign-in: [SIGNIN.md](SIGNIN.md) |

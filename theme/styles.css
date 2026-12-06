@@ -114,7 +114,21 @@ p { margin: 0; }
 .appnav a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; }
 .appnav a:hover { background: rgba(255, 255, 255, 0.14); }
 .appnav a[aria-current="page"] { background: var(--white); color: #5a0fae; }
+/* A group of links under one button: <div class="appnav-group"><button class="appnav-trigger">…</button><div class="appnav-menu" hidden>links</div></div> */
+.appnav-group { position: relative; }
+.appnav-trigger { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: 14px; padding: 8px 12px; border: 0; border-radius: 999px; background: none; color: var(--white); cursor: pointer; }
+.appnav-trigger:hover, .appnav-trigger[aria-expanded="true"] { background: rgba(255, 255, 255, 0.14); }
+.appnav-trigger .icon { width: 1em; height: 1em; transition: transform 0.15s; }
+.appnav-trigger[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.appnav-group:has(a[aria-current="page"]) > .appnav-trigger { background: var(--white); color: #5a0fae; }
+.appnav-group:not(:has(a:not([hidden]))) { display: none; }
+.appnav-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; min-width: 200px; display: flex; flex-direction: column; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.appnav-menu[hidden] { display: none; }
+.appbar .appnav-menu a { color: var(--text); padding: 10px 12px; border-radius: 6px; font-weight: 700; }
+.appbar .appnav-menu a:hover { background: var(--wash); }
+.appbar .appnav-menu a[aria-current="page"] { background: var(--tint); color: var(--accent); }
 .appbar :focus-visible { outline-color: var(--white); }
+.appbar .appnav-menu :focus-visible { outline-color: var(--accent); }
 .appbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
 .appbar-select select { font: inherit; font-size: 13px; font-weight: 700; color: var(--white); background-color: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; padding: 4px 8px; max-width: 220px; cursor: pointer; }
 .appbar-select select option { color: #1f1f1f; background: #ffffff; }
@@ -400,8 +414,11 @@ body.has-save-bar { padding-bottom: 84px; }
   body { font-size: 16px; }
   .appbar { padding: 8px 16px; gap: 6px 12px; }
   /* Three or more links share a row of their own (as in risks); one or two stay small, beside the title. */
-  .appnav:has(> a:nth-child(3)) { order: 3; width: 100%; }
-  .appnav:has(> a:nth-child(3)) a { flex: 1; justify-content: center; text-align: center; padding: 8px 6px; }
+  .appnav:has(> :nth-child(3)) { order: 3; width: 100%; position: relative; }
+  .appnav:has(> :nth-child(3)) > a, .appnav:has(> :nth-child(3)) .appnav-trigger { flex: 1; justify-content: center; text-align: center; padding: 8px 6px; }
+  .appnav:has(> :nth-child(3)) > .appnav-group { position: static; flex: 1; display: flex; }
+  .appnav:has(> :nth-child(3)) > .appnav-group:not(:has(a:not([hidden]))) { display: none; }
+  .appnav-menu { left: 0; right: 0; top: 100%; }
   .workspace { padding: 14px 12px 32px; gap: 14px; }
   .panel { padding: 16px 14px; border-radius: 14px; }
   h1 { font-size: 23px; }

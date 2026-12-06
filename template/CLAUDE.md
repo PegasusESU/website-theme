@@ -8,6 +8,8 @@ Cloudflare account `6670abe35f0ade989bbb17adeb7213e2`.
 - Don't edit `public/assets/theme/`: it is copied from the dependency and not committed. Change it in `website-theme`.
 - This tool's styles go in `public/assets/app.css`.
 - Keep the app bar, footer and appearance switch.
+- Signing people in: use `pegasus-website-theme/signin`, never your own accounts
+  ([SIGNIN.md](https://github.com/PegasusESU/website-theme/blob/main/SIGNIN.md)).
 - **Before designing a page or part of one, choose from the theme's components:**
   [COMPONENTS.md](https://github.com/PegasusESU/website-theme/blob/main/COMPONENTS.md) (or
   `../website-theme/COMPONENTS.md`).

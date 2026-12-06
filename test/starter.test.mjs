@@ -56,6 +56,25 @@ test('a one-word title and a new layout pass the shared checks too', () => {
   rmSync(projects, { recursive: true });
 });
 
+test('a project with sign-in is wired up and passes the shared checks, which catch mistakes', () => {
+  const projects = temp();
+  const dir = newProject({ subdomain: 'kit-hire', title: 'Kit hire', signin: true, projects });
+  for (const file of filesUnder(dir).filter((f) => !/\.(png|woff2)$/.test(f))) assert.doesNotMatch(readFileSync(file, 'utf8'), /\{\{/, file);
+  assert.match(read(dir, 'wrangler.jsonc'), /"props": \{ "app": "kit-hire" \}/);
+  assert.match(read(dir, 'wrangler.jsonc'), /"run_worker_first": \["\/api\/\*", "\/auth\/\*"\]/);
+  assert.match(read(dir, 'public/_headers'), /Referrer-Policy: same-origin/);
+  install(dir);
+  projectTests(dir);
+  execFileSync(process.execPath, ['--test', 'test/signin.test.js'], { cwd: dir, env: { ...process.env, NODE_TEST_CONTEXT: undefined }, stdio: 'pipe' });
+  for (const [file, from, to] of [['wrangler.jsonc', '"invocation_logs": false', '"invocation_logs": true'], ['wrangler.jsonc', ', "/auth/*"', ''], ['wrangler.jsonc', '"app": "kit-hire"', '"app": "other"'], ['public/_headers', 'Referrer-Policy: same-origin', 'Referrer-Policy: no-referrer']]) {
+    const good = read(dir, file);
+    writeFileSync(join(dir, file), good.replace(from, to));
+    assert.throws(() => projectTests(dir), `${file}: ${to || 'without ' + from}`);
+    writeFileSync(join(dir, file), good);
+  }
+  rmSync(projects, { recursive: true });
+});
+
 test("the starter's own package.json asks for this version of the theme", () => {
   assert.equal(JSON.parse(read(TEMPLATE, 'package.json')).devDependencies[NAME], spec());
 });

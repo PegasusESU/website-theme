@@ -17,7 +17,7 @@
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "pegasus-website-theme": "github:PegasusESU/website-theme#v1.4.0",
+    "pegasus-website-theme": "github:PegasusESU/website-theme#v1.5.0",
     "wrangler": "^4.160.1"
   }
 }

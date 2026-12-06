@@ -45,9 +45,9 @@ export function menu(label, items, keep = new Set(), { buttonClass, ariaLabel } 
   for (const item of trimmed) {
     if (!item) { list.append(h('hr.menu-divider')); continue; }
     const spec = '.menu-item' + (item.danger ? '.danger' : '');
-    if (item.text) list.append(h('p.menu-label', item.text));
+    if (item.text) list.append(h('p.menu-label', { role: 'none' }, item.text));
     else if (item.href) list.append(h('a' + spec, { href: item.href, role: 'menuitem', onclick: () => setOpen(false) }, item.label));
-    else if (item.post) list.append(h('form', { method: 'post', action: item.post }, h('button' + spec, { type: 'submit', role: 'menuitem' }, item.label)));
+    else if (item.post) list.append(h('form', { method: 'post', action: item.post, role: 'none' }, h('button' + spec, { type: 'submit', role: 'menuitem' }, item.label)));
     else list.append(h('button' + spec, { type: 'button', role: 'menuitem', onclick: () => { setOpen(false); item.onclick(); } }, item.label));
   }
   box.append(toggle, list);

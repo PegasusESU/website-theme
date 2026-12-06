@@ -3,18 +3,20 @@
 import { h, put } from './ui.js';
 
 /**
- * A button that shows a list of actions. `items` are { label, onclick, danger }, with null for a
- * divider (dividers at the edges are dropped). Pass the same `keep` set when redrawing, and an
- * open menu stays open.
+ * A button that shows a list of actions. `items` are { label, onclick, danger } for an action,
+ * { label, href } for a link, { label, post } for a form sent to that address, { text } for a line
+ * that only says something, and null for a divider (dividers at the edges are dropped). Pass the same
+ * `keep` set when redrawing, and an open menu stays open. `label` may be an element; then give
+ * `ariaLabel` to name the button, and `buttonClass` to style it instead of as a small button.
  *
  * A plain button and list, not <details>: Safari on iPhone shut a <details> menu before the tap on
  * its item landed, so the item did nothing. Nothing here depends on focus either, because Safari
  * doesn't focus a button that is tapped. It closes after a choice, on Escape, or on a tap outside.
  */
-export function menu(label, items, keep = new Set()) {
+export function menu(label, items, keep = new Set(), { buttonClass, ariaLabel } = {}) {
   const box = h('div.menu');
   const list = h('div.menu-list', { role: 'menu', hidden: true });
-  const toggle = h('button.btn.small.menu-btn', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, label);
+  const toggle = h('button' + (buttonClass ? `.${buttonClass}` : '.btn.small.menu-btn'), { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': ariaLabel }, label);
   const outside = (e) => {
     // A redrawn-away copy just stops listening; the new copy carries on.
     if (!box.isConnected) { document.removeEventListener('pointerdown', outside, true); return; }
@@ -42,8 +44,11 @@ export function menu(label, items, keep = new Set()) {
   const trimmed = items.filter((x, i) => x || (items[i - 1] && items.slice(i + 1).some(Boolean)));
   for (const item of trimmed) {
     if (!item) { list.append(h('hr.menu-divider')); continue; }
-    list.append(h('button.menu-item' + (item.danger ? '.danger' : ''), { type: 'button', role: 'menuitem',
-      onclick: () => { setOpen(false); item.onclick(); } }, item.label));
+    const spec = '.menu-item' + (item.danger ? '.danger' : '');
+    if (item.text) list.append(h('p.menu-label', { role: 'none' }, item.text));
+    else if (item.href) list.append(h('a' + spec, { href: item.href, role: 'menuitem', onclick: () => setOpen(false) }, item.label));
+    else if (item.post) list.append(h('form', { method: 'post', action: item.post, role: 'none' }, h('button' + spec, { type: 'submit', role: 'menuitem' }, item.label)));
+    else list.append(h('button' + spec, { type: 'button', role: 'menuitem', onclick: () => { setOpen(false); item.onclick(); } }, item.label));
   }
   box.append(toggle, list);
   // Reopened after a redraw. The old copy has gone from the page, so its listener is dropped too.

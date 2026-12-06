@@ -1,6 +1,7 @@
 // Live versions of the shared patterns, for npm run preview.
 import { confirmDialog, h, pageHead, put, toast } from '/assets/theme/ui.js';
 import { menu, saveBar, sideNav } from '/assets/theme/patterns.js';
+import { showAccount } from '/assets/theme/account.js';
 
 const bar = saveBar();
 const change = () => bar.show([h('strong', 'Unsaved changes: '), 'Group details.'],
@@ -22,3 +23,6 @@ document.getElementById('dialog-demo').addEventListener('click', async () => {
   if (await confirmDialog('Delete this?', 'It can’t be brought back.', { ok: 'Delete', danger: true })) toast('Deleted.', 'ok');
 });
 document.getElementById('toast-demo').addEventListener('click', () => toast('Saved.', 'ok'));
+
+// The account button, signed out and signed in (here the page says who, instead of /auth/me).
+for (const id of ['account-out', 'account-in']) { const el = document.getElementById(id); if (el) showAccount(el); }

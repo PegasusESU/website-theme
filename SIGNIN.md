@@ -56,6 +56,21 @@ the page's own requests. Send the browser to `signIn` when it's there.
 
 Store `accountId` to say whose something is. Don't key anything on the name or email: both can change.
 
+## The account button
+
+Every page of a tool with sign-in has it, last in the app bar:
+
+```html
+<div class="appbar-actions"><div class="appbar-account" id="appbar-account" data-admin="/admin" hidden></div></div>
+…
+<script type="module" src="/assets/theme/account.js"></script>
+```
+
+It asks the tool's `/auth/me`, so it shows who is signed in **to this tool**. Signed out it is a silhouette offering
+sign in and account settings; signed in it shows initials, the name, account settings, **Admin** (only to adults with
+the `admin` role, and only where `data-admin` says where that is) and signing out of every tool. It replaces a tool's
+own "signed in as" line and sign out button. In a tool without sign-in it stays hidden.
+
 ## Rules it keeps, and rules you keep
 
 - `required` asks auth **every time**, so removing access works at once. Don't cache the answer.

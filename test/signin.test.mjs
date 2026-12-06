@@ -134,8 +134,9 @@ test('asking for the password is checked on return, not taken from the address',
 
 test('/auth/me tells the page only what it needs, and other paths are left to the tool', async () => {
   const s = service();
-  assert.deepEqual(await (await auth.handle(req('/auth/me', { cookie: SIGNED }), s.env)).json(), { user: { name: 'Sam', isAdult: true, roles: [] } });
-  assert.deepEqual(await (await auth.handle(req('/auth/me'), s.env)).json(), { user: null });
+  assert.deepEqual(await (await auth.handle(req('/auth/me', { cookie: SIGNED }), s.env)).json(), { user: { name: 'Sam', isAdult: true, roles: [] }, account: 'https://auth.pegasusesu.org.uk/' });
+  assert.deepEqual(await (await auth.handle(req('/auth/me'), s.env)).json(), { user: null, account: 'https://auth.pegasusesu.org.uk/' });
+  assert.equal((await (await auth.handle(req('/auth/me'), { ...s.env, AUTH_ORIGIN: 'http://localhost:8787' })).json()).account, 'http://localhost:8787/');
   assert.equal(await auth.handle(req('/api/x'), s.env), null);
   assert.equal((await auth.handle(req('/auth/nothing'), s.env)).status, 404);
   assert.throws(() => signIn({}), /clientId/);

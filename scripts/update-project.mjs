@@ -13,8 +13,9 @@ const manifest = (dir) => { const f = join(dir, 'package.json'); return existsSy
 export const usesTheme = (dir) => { const p = manifest(dir); return !!(p.devDependencies?.[NAME] || p.dependencies?.[NAME]); };
 
 // Installing one package doesn't run the project's own postinstall, so the theme is copied in after.
+// A tool that only uses the theme's sign-in module has none.
 const npmInstall = (dir, wanted) => {
-  for (const args of [['install', '--save-dev', `${NAME}@${wanted}`], ['run', 'postinstall']]) execFileSync('npm', args, { cwd: dir, stdio: 'inherit' });
+  for (const args of [['install', '--save-dev', `${NAME}@${wanted}`], ['run', '--if-present', 'postinstall']]) execFileSync('npm', args, { cwd: dir, stdio: 'inherit' });
 };
 
 export function updateProject(dir, { wanted = spec(), install = npmInstall } = {}) {

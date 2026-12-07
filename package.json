@@ -1,6 +1,6 @@
 {
   "name": "pegasus-website-theme",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "The starter every Pegasus ESU tool begins from: Cloudflare Worker, app bar, footer, light and dark mode, Lucide icons.",
   "private": true,
   "type": "module",

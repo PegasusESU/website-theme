@@ -488,6 +488,8 @@ body.has-save-bar { padding-bottom: 84px; }
 .landing-band.bar .landing-primary { background: var(--white); color: #5a0fae; }
 .landing-band.bar .landing-secondary { color: var(--white); }
 .landing-band.bar .landing-buttons { justify-content: center; }
+.landing-band.bar .eyebrow { margin: 0 0 16px; }
+.landing-band.bar .landing-heading + p { max-width: 650px; margin: 16px auto 32px; font-size: 16px; line-height: 1.5; }
 .landing-intro { max-width: 760px; margin: 0 auto 40px; text-align: center; }
 .landing-heading { margin: 0; color: var(--ink); font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; }
 .landing-intro > p:last-child { max-width: 650px; margin: 16px auto 0; color: var(--muted); font-size: 16px; line-height: 1.5; }

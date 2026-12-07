@@ -91,7 +91,7 @@ values, so dark mode keeps working: `--ground`, `--panel`, `--wash`, `--tint`, `
 
 A **4px base**. Every padding, margin and gap is one of these steps (or 0, or a 1 to 3px hairline), as the tokens
 `--space-1` 4, `--space-2` 8, `--space-3` 12, `--space-4` 16, `--space-5` 20, `--space-6` 24, `--space-8` 32,
-`--space-10` 40, `--space-12` 48, `--space-16` 64. Use the token in a project's own styles; `test/spacing.test.mjs` fails
+`--space-10` 40, `--space-12` 48, `--space-16` 64, `--space-20` 80, `--space-24` 96 (the last two only for landing page bands). Use the token in a project's own styles; `test/spacing.test.mjs` fails
 on any other pixel value in the theme.
 
 | Where | Step |
@@ -110,6 +110,30 @@ make a layout look uneven rather than different, so prefer 16 or 24 and use 20 o
 Laying out a form: use `<form class="panel">` (a column with a 16px gap), with `.field` for each input and `.fields`
 for two side by side. Never invent a layout class; a `<form>` with bare fields has no gap at all. Start with more
 space than you need and take it away, rather than the reverse.
+
+## Landing pages
+
+A tool's public front page (what people see before they sign in) is not an app page, so it does not use the app bar,
+`.workspace` or `.panel`. It is `<body class="landing">`: a `.landing-bar` header, then full-width `.landing-band`
+sections, then the footer (`.pegasus-foot`). Each band holds one `.landing-wrap` (up to 1240px wide), so the content
+lines up and the band's background runs edge to edge. Bands alternate plain and `.wash`; the closing call to action
+is `.landing-band.bar`.
+
+| Part | Use |
+| --- | --- |
+| Header | `.landing-bar` inside a `.landing-wrap`: `.landing-brand` with a `.landing-mark` tile and the name (`<small>` for the tagline), `.landing-links` for in-page links, `.landing-actions` for the buttons. A button that looks like a link is `.landing-link`; the one main action is `.landing-cta` |
+| Hero | `.landing-hero`: text on the left (`.eyebrow`, `.landing-title` with its last words in a `<span>`, `.landing-lede`, `.landing-buttons`, `.landing-note`), a `.landing-shot` on the right. One column on a phone |
+| Buttons | `.landing-primary` (purple, 44px, the arrow goes in the label as `<span aria-hidden="true">→</span>`) and `.landing-secondary` (a text link in the accent colour). One primary per band |
+| Section opening | `.landing-intro`: centred `.eyebrow`, `.landing-heading` (the h2), then a short paragraph |
+| Feature cards | `.landing-cards` (4 across, 2, then 1) of `.landing-card`, each with a `.landing-icon` tile, an h3 and a paragraph |
+| Walkthrough | `.landing-steps` of `.landing-step` (copy and picture side by side; add `.reverse` to swap them). The copy is `.landing-step-copy` with a `.landing-step-number`, an h3 and a paragraph |
+| Pictures | `.landing-shot`: a `<figure>` with a rounded frame, border and soft shadow, an `<img>` with its width and height, and a `<figcaption>` |
+| Questions | `.landing-faq`: one `<details>` per question, the `<summary>` is the question |
+
+Spacing: bands are 80px top and bottom (48 on a phone, set by `--space-20`), the hero 48 above and 80 below, gaps
+between cards 16, between walkthrough steps 80. Headings use the landing type: `.landing-title` is 44 to 68px and
+`.landing-heading` 30 to 44px, both weight 800 with tight tracking. Tool-specific parts (a mode switch, a side panel)
+go in the tool's own `app.css`, built from the same colour roles and spacing steps.
 
 ## Icons
 

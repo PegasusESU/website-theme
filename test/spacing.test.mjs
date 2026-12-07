@@ -21,6 +21,6 @@ test('padding, margin and gap in the theme are on the 4px scale', () => {
 
 test('the spacing tokens are the documented steps', () => {
   const tokens = [...css.matchAll(/--space-(\d+):\s*(\d+)px/g)].map((m) => [Number(m[1]) * 4, Number(m[2])]);
-  assert.equal(tokens.length, 10);
+  assert.equal(tokens.length, 12);
   for (const [expected, actual] of tokens) assert.equal(actual, expected);
 });

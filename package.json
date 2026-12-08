@@ -20,7 +20,7 @@
     "upgrade-check": "node scripts/migrate/upgrade.mjs"
   },
   "devDependencies": {
-    "lucide-static": "^1.87.0",
+    "lucide-static": "^1.88.0",
     "playwright-core": "^1.65.2"
   },
   "exports": {

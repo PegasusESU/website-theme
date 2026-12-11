@@ -56,6 +56,12 @@ heading. Keep the `<span>` either way. A one-word heading has no `<span>` and st
 Both are saved in the project's `theme.json`. To change one, edit that file and run `npx pegasus-theme` there. Pages
 a Worker builds itself need `data-layout` and `data-focus` set on their `<html>` tag by hand.
 
+## Light, dark or auto
+
+The choice is shared by every tool: `theme.js` keeps it in a `pegasus-theme` cookie on `pegasusesu.org.uk` (on
+localhost, for that address only). A project doesn't need to save it, and its privacy wording shouldn't say it sets no
+cookies.
+
 ## Option cards
 
 Large tappable choices that tint when picked. Use `type="radio"` for one choice, `type="checkbox"` for several; no
@@ -85,7 +91,7 @@ From `/assets/theme/ui.js`: `h`, `put`, `append`, `icon`, `pageHead`, `field`, `
 The theme is a dependency, pinned to a version tag:
 
 ```json
-"devDependencies": { "pegasus-website-theme": "github:PegasusESU/website-theme#v1.3.0" }
+"devDependencies": { "pegasus-website-theme": "github:PegasusESU/website-theme#v1.7.0" }
 ```
 
 The `pegasus-theme` command copies it into `public/assets/theme/` and puts the `theme.json` settings on each page.

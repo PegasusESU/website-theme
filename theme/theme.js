@@ -1,16 +1,40 @@
 // Light, dark or auto (follow the device). Loaded in <head> before the page
-// paints, so a dark page never flashes white. The choice is kept in this
-// browser only. Shared by every Pegasus ESU tool (website-theme).
+// paints, so a dark page never flashes white. The choice is kept in a cookie that
+// every tool on pegasusesu.org.uk shares. Shared by every Pegasus ESU tool (website-theme).
 (function () {
   var KEY = 'pegasus-theme';
+  var SITE = 'pegasusesu.org.uk';
   var BAR = { light: '#7413dc', dark: '#3d1278' };
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var picked = null; // this visit's choice, in case cookies are blocked
+
+  function saved() {
+    var m = document.cookie.match(/(?:^|;\s*)pegasus-theme=(light|dark|auto)(?=;|$)/);
+    return m ? m[1] : null;
+  }
+
+  // Auto is saved too: no cookie means nothing has been chosen yet.
+  function save(c) {
+    var host = location.hostname;
+    var shared = host === SITE || host.slice(-SITE.length - 1) === '.' + SITE;
+    document.cookie = KEY + '=' + c + '; Path=/; Max-Age=31536000; SameSite=Lax' +
+      (shared ? '; Domain=' + SITE : '') + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+
+  // Up to 1.6 each tool kept its own choice in localStorage. It becomes the shared one if
+  // there isn't one yet, and is then removed so it can't come back later.
+  function moveOld() {
+    try {
+      var old = localStorage.getItem(KEY);
+      if (!old) return;
+      if (!saved() && (old === 'light' || old === 'dark')) save(old);
+      if (saved()) localStorage.removeItem(KEY);
+    } catch (e) { /* storage blocked */ }
+  }
 
   function choice() {
-    var c = null;
-    try { c = localStorage.getItem(KEY); } catch (e) { /* private mode */ }
-    return c === 'light' || c === 'dark' ? c : 'auto';
+    return saved() || picked || 'auto';
   }
 
   function apply() {
@@ -24,12 +48,12 @@
   }
 
   function set(c) {
-    try {
-      if (c === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, c);
-    } catch (e) { /* private mode: still switches for this visit */ }
+    picked = c;
+    save(c);
     apply();
   }
 
+  moveOld();
   apply();
   if (media) {
     if (media.addEventListener) media.addEventListener('change', apply);
@@ -65,6 +89,8 @@
     var open = document.querySelector('.appnav-trigger[aria-expanded="true"]');
     if (open) { closeGroups(null); open.focus(); }
   });
-  // Another tab changed it.
-  window.addEventListener('storage', function (e) { if (e.key === KEY) apply(); });
+  // Another tab or tool may have changed it while this page was out of sight.
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(); });
+  window.addEventListener('focus', apply);
+  window.addEventListener('pageshow', apply);
 })();

@@ -20,18 +20,16 @@ export function initials(name) {
   return picked.join('').toLocaleUpperCase('en-GB');
 }
 
-/** "12:05" or "1:02:03": a countdown from milliseconds. */
+/** "00:12:05": a countdown from milliseconds, as hours:minutes:seconds. */
 export function countdown(ms) {
   const t = Math.max(0, Math.ceil(ms / 1000));
-  const m = String(Math.floor(t / 60) % 60).padStart(t >= 3600 ? 2 : 1, '0');
-  const s = String(t % 60).padStart(2, '0');
-  return t >= 3600 ? `${Math.floor(t / 3600)}:${m}:${s}` : `${m}:${s}`;
+  return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map((n) => String(n).padStart(2, '0')).join(':');
 }
 
 /** OSM's hourly allowance for this person: what is left of the total, and when it comes back. */
 export function rateText({ limit, remaining, resetAt }, now = Date.now()) {
   const left = resetAt - now;
-  return left > 0 ? `OSM requests: ${remaining} of ${limit} left, resets in ${countdown(left)}` : `OSM requests: ${limit} of ${limit} left`;
+  return left > 0 ? `OSM requests left: ${remaining} of ${limit} · resets in ${countdown(left)}` : `OSM requests left: ${limit} of ${limit}`;
 }
 
 /** What the menu offers. `name` is null when signed out; `admin` is set only for those who may use it. */
@@ -39,7 +37,7 @@ export function accountItems({ name = null, admin = null, account = ACCOUNT, sig
   if (name === null) return [{ label: 'Sign in', href: signIn }, { label: 'Account settings', href: account }];
   return [
     { text: name || 'Signed in' },
-    ...(osmRate ? [{ text: rateText(osmRate), live: osmRate }] : []),
+    ...(osmRate ? [{ text: rateText(osmRate), note: true }] : []),
     { label: 'Account settings', href: account },
     ...(admin ? [{ label: 'Admin', href: admin }] : []),
     null,
@@ -66,7 +64,7 @@ let timer = null;
 /** Counts the OSM line down each second while it is on the page. When the time is up the allowance is whole again. */
 function tick(el, rate) {
   clearInterval(timer);
-  const line = rate && [...el.querySelectorAll('.menu-label')].find((p) => p.textContent.startsWith('OSM requests'));
+  const line = rate && [...el.querySelectorAll('.menu-note')].find((p) => p.textContent.startsWith('OSM requests'));
   if (!line) return;
   timer = setInterval(() => { if (!line.isConnected) return clearInterval(timer); line.textContent = rateText(rate); }, 1000);
 }

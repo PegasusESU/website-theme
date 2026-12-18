@@ -43,7 +43,7 @@ async function who(el, here) {
   const body = await res.json();
   if (!body || !('user' in body)) return null;
   const user = body.user;
-  const admin = user && user.isAdult === true && user.roles?.includes('admin') ? el.dataset.admin || null : null;
+  const admin = user && (user.isLeader ?? user.isAdult) === true && user.roles?.includes('admin') ? el.dataset.admin || null : null;
   return { ...own, account: el.dataset.account || body.account || ACCOUNT, name: user ? String(user.name ?? '') : null, admin };
 }
 

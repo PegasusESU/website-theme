@@ -96,7 +96,7 @@ test('a request that changes something must come from this site', async () => {
   assert.deepEqual(s.calls, [['signOut', 'tok']]);
 });
 
-test('adults, administrators and roles', async () => {
+test('leaders, administrators and roles', async () => {
   const check = async (user, needs, who = auth) => (await who.required(req('/api/x', { cookie: SIGNED }), service(user).env, needs)).response?.status ?? 200;
   const young = person({ isAdult: false, roles: ['admin', 'viewer'] });
   assert.equal(await check(young, { adult: true }), 403);
@@ -134,10 +134,21 @@ test('asking for the password is checked on return, not taken from the address',
 
 test('/auth/me tells the page only what it needs, and other paths are left to the tool', async () => {
   const s = service();
-  assert.deepEqual(await (await auth.handle(req('/auth/me', { cookie: SIGNED }), s.env)).json(), { user: { name: 'Sam', isAdult: true, roles: [] }, account: 'https://auth.pegasusesu.org.uk/' });
+  assert.deepEqual(await (await auth.handle(req('/auth/me', { cookie: SIGNED }), s.env)).json(), { user: { name: 'Sam', isLeader: true, isAdult: true, roles: [] }, account: 'https://auth.pegasusesu.org.uk/' });
   assert.deepEqual(await (await auth.handle(req('/auth/me'), s.env)).json(), { user: null, account: 'https://auth.pegasusesu.org.uk/' });
   assert.equal((await (await auth.handle(req('/auth/me'), { ...s.env, AUTH_ORIGIN: 'http://localhost:8787' })).json()).account, 'http://localhost:8787/');
   assert.equal(await auth.handle(req('/api/x'), s.env), null);
   assert.equal((await auth.handle(req('/auth/nothing'), s.env)).status, 404);
   assert.throws(() => signIn({}), /clientId/);
+});
+
+test('leader is the new name, adult the old one, and isLeader wins when both are sent', async () => {
+  const auth = signIn({ clientId: 'kit-hire' });
+  const check = async (user, needs) => (await auth.required(req('/admin', { cookie: SIGNED }), service(user).env, needs)).response?.status ?? 200;
+  assert.equal(await check(person({ isLeader: true, isAdult: true }), { leader: true }), 200);
+  assert.equal(await check(person({ isLeader: false, isAdult: false }), { leader: true }), 403);
+  assert.equal(await check(person({ isAdult: true }), { leader: true }), 200, 'a sign-in service that only says isAdult');
+  assert.equal(await check(person({ isLeader: false, isAdult: true }), { adult: true }), 403, 'isLeader wins');
+  assert.equal(await check(person({ isLeader: false, roles: ['admin'] }), { admin: true }), 403);
+  assert.equal(await check(person({ isLeader: true, roles: ['admin'] }), { admin: true }), 200);
 });

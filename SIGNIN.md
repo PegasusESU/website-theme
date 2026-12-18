@@ -7,7 +7,7 @@ One sign-in for the Pegasus ESU tools: [auth.pegasusesu.org.uk](https://auth.peg
 
 New tool: `npm run new -- <subdomain> "<Title>" --signin` does steps 3 to 6.
 
-1. **Register the tool** in `auth`'s `src/clients.js` (who may use it, adults only, roles) and deploy auth. Until then
+1. **Register the tool** in `auth`'s `src/clients.js` (who may use it, leaders only, roles) and deploy auth. Until then
    every sign-in is refused.
 2. **Say what the tool keeps** in the Pegasus ESU privacy policy.
 3. `wrangler.jsonc`:
@@ -41,16 +41,16 @@ The theme's shared tests check the binding, the logging and the headers.
 | `auth.required(request, env, …)` | Lets through |
 | --- | --- |
 | (nothing) | Anyone signed in whom auth allows into the tool |
-| `{ adult: true }` | 18 or over |
-| `{ admin: true }` | An adult with the `admin` role. **Use this for every admin page and admin API** |
+| `{ leader: true }` | A leader (`adult: true` is the old name) |
+| `{ admin: true }` | A leader with the `admin` role. **Use this for every admin page and admin API** |
 | `{ role: 'viewer' }` | Someone with that role |
 | `{ recentPassword: true }` | Someone who typed their password in the last 10 minutes. **Use for destructive actions** |
 
-`signIn({ clientId, adultsOnly: true })` makes everything adults-only and asks for the password again once it was typed
+`signIn({ clientId, leadersOnly: true })` (`adultsOnly` is the old name) makes everything leaders-only and asks for the password again once it was typed
 more than 12 hours ago (`passwordHours`), for shared devices. Someone who signs in by email link or Microsoft 365 is
 asked to type their auth password, and to set one if they have none.
 
-It returns `{ user }` (`accountId`, `name`, `email`, `isAdult`, `roles`, `method`, `authTime`, `passwordAt`) or
+It returns `{ user }` (`accountId`, `name`, `email`, `isLeader`, `isAdult` (the same answer), `roles`, `method`, `authTime`, `passwordAt`) or
 `{ response }` to send back: a redirect to sign in for a page, or JSON `{ error, signIn }` with 401, 403 or 503 for
 the page's own requests. Send the browser to `signIn` when it's there.
 
@@ -67,7 +67,7 @@ Every page of a tool with sign-in has it, last in the app bar:
 ```
 
 It asks the tool's `/auth/me`, so it shows who is signed in **to this tool**. Signed out it is a silhouette offering
-sign in and account settings; signed in it shows initials, the name, account settings, **Admin** (only to adults with
+sign in and account settings; signed in it shows initials, the name, account settings, **Admin** (only to leaders with
 the `admin` role, and only where `data-admin` says where that is) and signing out of every tool. It replaces a tool's
 own "signed in as" line and sign out button. In a tool without sign-in it stays hidden.
 
@@ -88,3 +88,9 @@ own "signed in as" line and sign out button. In a tool without sign-in it stays 
 Run `npm run dev` in `../auth` (port 8787), then `npm run dev` in the tool (port 8790), in Chrome. Use Cloudflare's
 Turnstile test keys in auth's `.dev.vars`; emails are written to files, and the console says where.
 [examples/signin-app](examples/signin-app) is a small app to try it with.
+
+## Leaders and parents
+
+Nobody's age is asked or kept. A **leader** is someone with sections in OSM (checked at each OSM sign-in, good for 7 days), someone who
+signs in with our Microsoft 365, or someone an administrator marked as a leader. Everyone else is a **parent**. Anything that used to need
+"an adult" needs a leader: `needs.leader`, `leadersOnly`, `isLeader`. The old names still work, and `isAdult` is the same answer.

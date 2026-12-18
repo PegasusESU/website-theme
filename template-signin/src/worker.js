@@ -26,7 +26,7 @@ export default {
       const build = env.CF_VERSION_METADATA;
       return json(200, { version: pkg.version, deployment: build?.id ? { id: build.id, deployedAt: build.timestamp || null } : null });
     }
-    // An example of something only signed-in people may have. See SIGNIN.md for adults, admins and roles.
+    // An example of something only signed-in people may have. See SIGNIN.md for leaders, admins and roles.
     if (pathname === '/api/hello') {
       const { user, response } = await auth.required(request, env);
       return response ?? json(200, { hello: user.name });

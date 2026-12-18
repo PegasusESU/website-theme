@@ -20,11 +20,26 @@ export function initials(name) {
   return picked.join('').toLocaleUpperCase('en-GB');
 }
 
+/** "12:05" or "1:02:03": a countdown from milliseconds. */
+export function countdown(ms) {
+  const t = Math.max(0, Math.ceil(ms / 1000));
+  const m = String(Math.floor(t / 60) % 60).padStart(t >= 3600 ? 2 : 1, '0');
+  const s = String(t % 60).padStart(2, '0');
+  return t >= 3600 ? `${Math.floor(t / 3600)}:${m}:${s}` : `${m}:${s}`;
+}
+
+/** OSM's hourly allowance for this person: what is left of the total, and when it comes back. */
+export function rateText({ limit, remaining, resetAt }, now = Date.now()) {
+  const left = resetAt - now;
+  return left > 0 ? `OSM requests: ${remaining} of ${limit} left, resets in ${countdown(left)}` : `OSM requests: ${limit} of ${limit} left`;
+}
+
 /** What the menu offers. `name` is null when signed out; `admin` is set only for those who may use it. */
-export function accountItems({ name = null, admin = null, account = ACCOUNT, signIn, signOut }) {
+export function accountItems({ name = null, admin = null, account = ACCOUNT, signIn, signOut, osmRate = null }) {
   if (name === null) return [{ label: 'Sign in', href: signIn }, { label: 'Account settings', href: account }];
   return [
     { text: name || 'Signed in' },
+    ...(osmRate ? [{ text: rateText(osmRate), live: osmRate }] : []),
     { label: 'Account settings', href: account },
     ...(admin ? [{ label: 'Admin', href: admin }] : []),
     null,
@@ -44,7 +59,16 @@ async function who(el, here) {
   if (!body || !('user' in body)) return null;
   const user = body.user;
   const admin = user && (user.isLeader ?? user.isAdult) === true && user.roles?.includes('admin') ? el.dataset.admin || null : null;
-  return { ...own, account: el.dataset.account || body.account || ACCOUNT, name: user ? String(user.name ?? '') : null, admin };
+  return { ...own, account: el.dataset.account || body.account || ACCOUNT, name: user ? String(user.name ?? '') : null, admin, osmRate: user?.osmRate ?? null };
+}
+
+let timer = null;
+/** Counts the OSM line down each second while it is on the page. When the time is up the allowance is whole again. */
+function tick(el, rate) {
+  clearInterval(timer);
+  const line = rate && [...el.querySelectorAll('.menu-label')].find((p) => p.textContent.startsWith('OSM requests'));
+  if (!line) return;
+  timer = setInterval(() => { if (!line.isConnected) return clearInterval(timer); line.textContent = rateText(rate); }, 1000);
 }
 
 export async function showAccount(el) {
@@ -54,8 +78,20 @@ export async function showAccount(el) {
   const signedIn = found.name !== null;
   const letters = signedIn ? initials(found.name) : '';
   const face = h('span.avatar' + (signedIn ? '.signed-in' : ''), { 'aria-hidden': 'true' }, letters || icon('user'));
-  el.replaceChildren(menu(face, accountItems(found), new Set(), { buttonClass: 'account-btn', ariaLabel: signedIn ? `Account: ${found.name || 'signed in'}` : 'Account: not signed in' }));
+  const draw = (info) => {
+    el.replaceChildren(menu(face, accountItems(info), keep, { buttonClass: 'account-btn', ariaLabel: signedIn ? `Account: ${info.name || 'signed in'}` : 'Account: not signed in' }));
+    tick(el, info.osmRate);
+  };
+  const keep = new Set();
+  draw(found);
   el.hidden = false;
+  // The allowance moves while the page is used: look again when the menu is opened.
+  if (signedIn && !el.hasAttribute('data-name')) {
+    el.addEventListener('click', async (e) => {
+      if (!e.target.closest?.('.account-btn')) return;
+      try { const again = await who(el, location.pathname + location.search); if (again && JSON.stringify(again.osmRate) !== JSON.stringify(found.osmRate)) { found = again; draw(found); } } catch { /* keep what is shown */ }
+    });
+  }
 }
 
 if (typeof document !== 'undefined') {

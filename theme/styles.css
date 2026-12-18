@@ -348,6 +348,7 @@ button.flag { cursor: pointer; }
 .menu-item.danger { color: var(--danger); }
 .menu-divider { border: 0; border-top: 1px solid var(--line); margin: 4px 4px; }
 .menu-label { margin: 0; padding: 4px 8px 8px; font-weight: 800; color: var(--ink); max-width: 260px; overflow-wrap: anywhere; }
+.menu-note { margin: 0; padding: 0 8px 8px; font-size: 13.5px; color: var(--muted); max-width: 260px; overflow-wrap: anywhere; }
 .menu-list form { margin: 0; display: flex; flex-direction: column; }
 a.menu-item { text-decoration: none; }
 .appbar .menu-list a { color: var(--text); }

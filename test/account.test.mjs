@@ -25,13 +25,13 @@ test('signed in shows the name, settings and signing out, and admin only for tho
 
 test('the menu shows what is left of OSM’s allowance and counts down to the reset', async () => {
   const { accountItems, countdown, rateText } = await import('../theme/account.js');
-  assert.equal(countdown(125000), '2:05');
-  assert.equal(countdown(3725000), '1:02:05');
-  assert.equal(countdown(-5), '0:00');
+  assert.equal(countdown(125000), '00:02:05');
+  assert.equal(countdown(3725000), '01:02:05');
+  assert.equal(countdown(-5), '00:00:00');
   const now = 1_000_000;
-  assert.equal(rateText({ limit: 1000, remaining: 940, resetAt: now + 725000 }, now), 'OSM requests: 940 of 1000 left, resets in 12:05');
-  assert.equal(rateText({ limit: 1000, remaining: 3, resetAt: now - 1 }, now), 'OSM requests: 1000 of 1000 left', 'once it resets the allowance is whole again');
+  assert.equal(rateText({ limit: 1000, remaining: 940, resetAt: now + 725000 }, now), 'OSM requests left: 940 of 1000 · resets in 00:12:05');
+  assert.equal(rateText({ limit: 1000, remaining: 3, resetAt: now - 1 }, now), 'OSM requests left: 1000 of 1000', 'once it resets the allowance is whole again');
   const items = accountItems({ name: 'Sam', signOut: '/o', osmRate: { limit: 1000, remaining: 940, resetAt: Date.now() + 60000 } });
-  assert.ok(items.some((i) => i?.text?.startsWith('OSM requests: 940 of 1000')));
+  assert.ok(items.some((i) => i?.text?.startsWith('OSM requests left: 940 of 1000') && i.note === true));
   assert.ok(!accountItems({ name: 'Sam', signOut: '/o' }).some((i) => i?.text?.startsWith('OSM requests')), 'no line when OSM is not in use');
 });

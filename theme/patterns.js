@@ -5,7 +5,7 @@ import { h, put } from './ui.js';
 /**
  * A button that shows a list of actions. `items` are { label, onclick, danger } for an action,
  * { label, href } for a link, { label, post } for a form sent to that address, { text } for a line
- * that only says something, and null for a divider (dividers at the edges are dropped). Pass the same
+ * that only says something (`note: true` for a smaller, quieter line), and null for a divider (dividers at the edges are dropped). Pass the same
  * `keep` set when redrawing, and an open menu stays open. `label` may be an element; then give
  * `ariaLabel` to name the button, and `buttonClass` to style it instead of as a small button.
  *
@@ -45,7 +45,8 @@ export function menu(label, items, keep = new Set(), { buttonClass, ariaLabel } 
   for (const item of trimmed) {
     if (!item) { list.append(h('hr.menu-divider')); continue; }
     const spec = '.menu-item' + (item.danger ? '.danger' : '');
-    if (item.text) list.append(h('p.menu-label', { role: 'none' }, item.text));
+    // `note` is a smaller, quieter line under a label (for example what is left of an allowance).
+    if (item.text) list.append(h(item.note ? 'p.menu-note' : 'p.menu-label', { role: 'none' }, item.text));
     else if (item.href) list.append(h('a' + spec, { href: item.href, role: 'menuitem', onclick: () => setOpen(false) }, item.label));
     else if (item.post) list.append(h('form', { method: 'post', action: item.post, role: 'none' }, h('button' + spec, { type: 'submit', role: 'menuitem' }, item.label)));
     else list.append(h('button' + spec, { type: 'button', role: 'menuitem', onclick: () => { setOpen(false); item.onclick(); } }, item.label));

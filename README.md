@@ -131,3 +131,19 @@ daily here: after merging its update, `npm install && npm run icons && npm test`
 ## Licences
 
 Lucide: ISC (`theme/icons.LICENSE`). Cabin: SIL Open Font License (`theme/fonts/OFL.txt`).
+
+## Cloudflare bot detection and the Content-Security-Policy
+
+Cloudflare injects an inline script into HTML pages (JavaScript Detections; Bot Fight Mode turns it on and it can't be switched
+off), and the tools' strict `script-src 'self'` blocks it, which shows as a console error. Cloudflare's fix is a nonce in the policy
+that it finds in the response header. `pegasus-website-theme/csp` does that: `withScriptNonce(response)` adds a random nonce to
+`script-src` of every HTML response, nothing else in the policy changes, and `unsafe-inline` is never added.
+
+In a tool's Worker, for pages served from `public/` (needs `"run_worker_first": true` under `assets` in `wrangler.jsonc`, so the Worker
+sees page requests):
+
+```js
+import { withScriptNonce } from 'pegasus-website-theme/csp';
+// ...
+return withScriptNonce(await env.ASSETS.fetch(request));
+```

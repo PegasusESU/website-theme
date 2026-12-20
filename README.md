@@ -2,7 +2,7 @@
 
 The shared look of every Pegasus ESU tool, installed from this repository as the npm package
 `pegasus-website-theme`, and the starter every new Pegasus ESU tool begins from: a Cloudflare Worker with the purple app bar, the Pegasus ESU
-footer, light, dark and auto appearance, the Cabin font, [Lucide](https://lucide.dev/icons) icons and a version line.
+footer (the logo links to the tools page), light, dark and auto appearance, the Cabin font, [Lucide](https://lucide.dev/icons) icons and a version line for administrators.
 
 ## Start a project
 

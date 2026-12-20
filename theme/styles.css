@@ -308,7 +308,11 @@ dialog.dialog::backdrop { background: rgba(10, 5, 20, 0.5); }
 .pegasus-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 12px; width: 100%; max-width: var(--page-width); margin: 0 auto; padding: 18px 24px calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .pegasus-foot .pegasus-foot-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 700; text-decoration: none; }
 .pegasus-foot-brand img { display: block; height: 28px; width: auto; }
-.pegasus-foot-brand img[src*="/1st-stratton-"] { height: 44px; margin: -8px; }
+/* The theme's own logos stand alone as the link to the tools page, 44px tall: any "Built for" words are not shown.
+   The 1st Stratton file has clear space round the lock-up, so it is drawn at 68px and the margins take the space back. */
+.pegasus-foot-brand img[src^="/assets/theme/img/"] { height: 44px; }
+.pegasus-foot-brand img[src^="/assets/theme/img/1st-stratton-"] { height: 68px; margin: -12px; }
+.pegasus-foot-brand:has(img[src^="/assets/theme/img/"]) span { display: none; }
 .pegasus-foot-brand:hover span { color: var(--accent); }
 .pegasus-foot-link { color: var(--accent); font-weight: 700; text-decoration: none; }
 .pegasus-foot a:hover { text-decoration: underline; }
@@ -431,7 +435,8 @@ body.has-save-bar { padding-bottom: 84px; }
   h1 { font-size: 23px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .pegasus-foot { padding-left: 16px; padding-right: 16px; }
-  .theme-switch { margin-left: 0; width: 100%; }
+  .pegasus-foot, .sitefoot-version { justify-content: center; }
+  .theme-switch { margin: 0; }
   dialog.dialog, dialog.dialog.wide { width: 100vw; max-width: 100vw; max-height: 100dvh; height: fit-content; border-radius: 16px 16px 0 0; margin: auto 0 0; }
   .dialog-form { max-height: 92dvh; }
   .btn { min-height: 44px; }

@@ -129,9 +129,9 @@
     var src = node.getAttribute('src');
     if (node.tagName === 'IMG' && LOGO.test(src)) {
       node.setAttribute('src', src.replace(LOGO, '$11st-stratton-$2.png'));
-      // Its own shape. The file has clear space round the lock-up, so 44px shows it at the Pegasus logo's 28px.
-      node.setAttribute('width', '97');
-      node.setAttribute('height', '44');
+      // Its own shape, with the file's clear space (see .pegasus-foot-brand in styles.css).
+      node.setAttribute('width', '150');
+      node.setAttribute('height', '68');
     }
     var href = node.getAttribute('href');
     if (href === TOOLS || href === TOOLS + '/') node.setAttribute('href', 'https://tools.' + domain);

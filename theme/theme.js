@@ -94,3 +94,48 @@
   window.addEventListener('focus', apply);
   window.addEventListener('pageshow', apply);
 })();
+
+// The name in the title and on the page follows the address: "1st Stratton" on 1ststratton.org.uk,
+// "Pegasus ESU" (as the pages are written) everywhere else. Legal text (.legal-page) and anything
+// marked data-brand-keep stay as written on both.
+(function () {
+  var BRANDS = { '1ststratton.org.uk': '1st Stratton' };
+  var host = location.hostname;
+  var domain = Object.keys(BRANDS).filter(function (d) { return host === d || host.slice(-d.length - 1) === '.' + d; })[0];
+  if (!domain) return;
+  var NAME = BRANDS[domain];
+  var ATTRIBUTES = ['title', 'aria-label', 'alt', 'placeholder', 'content'];
+  // Left alone: code, what people type, and options whose text is the value the form sends.
+  var KEEP = 'script, style, textarea, [contenteditable]:not([contenteditable="false"]), option:not([value]), .legal-page, [data-brand-keep]';
+
+  // The "More tools" link goes to the tools page on the same domain.
+  var TOOLS = 'https://tools.pegasusesu.org.uk';
+
+  function rename(text) { return text.replace(/Scouts\s+Pegasus\s+ESU/g, NAME + ' Scouts').replace(/Pegasus\s+ESU/g, NAME); }
+
+  function swap(node) {
+    if (node.nodeType === 3) {
+      if (node.parentElement && node.parentElement.closest(KEEP)) return;
+      var text = rename(node.data);
+      if (text !== node.data) node.data = text;
+      return;
+    }
+    if (node.nodeType !== 1 || node.closest(KEEP)) return;
+    ATTRIBUTES.forEach(function (name) {
+      var value = node.getAttribute(name);
+      if (value !== null && rename(value) !== value) node.setAttribute(name, rename(value));
+    });
+    var href = node.getAttribute('href');
+    if (href === TOOLS || href === TOOLS + '/') node.setAttribute('href', 'https://tools.' + domain);
+    for (var child = node.firstChild; child; child = child.nextSibling) swap(child);
+  }
+
+  swap(document.documentElement);
+  // The rest of the page as it is read in, and whatever scripts add or change later.
+  new MutationObserver(function (changes) {
+    changes.forEach(function (change) {
+      if (change.type === 'childList') Array.prototype.forEach.call(change.addedNodes, swap);
+      else swap(change.target);
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRIBUTES });
+})();

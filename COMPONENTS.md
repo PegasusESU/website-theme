@@ -142,6 +142,8 @@ Don't type symbols such as `+` or `✕` as icons. A missing one is added to `scr
 
 ## Rules
 
+- Write "Pegasus ESU": on `1ststratton.org.uk` it shows as "1st Stratton". Text in `.legal-page`, or marked
+  `data-brand-keep`, stays as written.
 - No CDNs, inline scripts or `style=""` attributes: the Content-Security-Policy blocks them.
 - A project's own styles go in `public/assets/app.css`. Never edit `public/assets/theme/`.
 - Before writing a new component, check this list. If one project needs it, build it in that project with the colour

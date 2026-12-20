@@ -62,6 +62,15 @@ The choice is shared by every tool: `theme.js` keeps it in a `pegasus-theme` coo
 localhost, for that address only). A project doesn't need to save it, and its privacy wording shouldn't say it sets no
 cookies.
 
+## Name by address
+
+Write pages as "Pegasus ESU". On `1ststratton.org.uk` and its subdomains, `theme.js` shows "1st Stratton" instead, in
+the title, the text (including what scripts add) and `title`, `aria-label`, `alt`, `placeholder` and `content`
+attributes. Legal text (`.legal-page`, so privacy policies keep naming who runs the tool), anything marked
+`data-brand-keep` and form fields are left as written. A project has to be served on
+the 1st Stratton address too (a route in its `wrangler.jsonc`); the footer's link to the tools page goes to
+`tools.1ststratton.org.uk`; the logos don't change.
+
 ## Option cards
 
 Large tappable choices that tint when picked. Use `type="radio"` for one choice, `type="checkbox"` for several; no

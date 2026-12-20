@@ -15,6 +15,7 @@ const PAGE = `<!doctype html><html><head><title>Kit hire | Pegasus ESU</title>
 <textarea id="typed">Pegasus ESU</textarea>
 <select id="pick"><option>Pegasus ESU</option></select>
 <div id="later"></div>
+<img id="logo" src="/assets/theme/img/pegasus-esu-white.png" alt="" width="77" height="28">
 <p id="scouts">Scouts Pegasus ESU</p><a id="tools" href="https://tools.pegasusesu.org.uk">Tools</a>
 <main class="legal-page" id="legal">Run by Pegasus ESU</main></body></html>`;
 
@@ -45,6 +46,7 @@ test('the name in the title and on the page follows the address', { skip: !brows
       scouts: document.getElementById('scouts').textContent,
       tools: document.getElementById('tools').href,
       legal: document.getElementById('legal').textContent,
+      logo: document.getElementById('logo').getAttribute('src'),
       typed: document.getElementById('typed').value,
       picked: document.getElementById('pick').value,
     }));
@@ -62,6 +64,7 @@ test('the name in the title and on the page follows the address', { skip: !brows
       scouts: '1st Stratton Scouts',
       tools: 'https://tools.1ststratton.org.uk/',
       legal: 'Run by Pegasus ESU',
+      logo: '/assets/theme/img/1st-stratton-white.png',
       typed: 'Pegasus ESU',
       picked: 'Pegasus ESU',
     }, host);
@@ -70,5 +73,6 @@ test('the name in the title and on the page follows the address', { skip: !brows
     const seen = await visit(host);
     assert.equal(seen.title, 'Kit hire | Pegasus ESU', host);
     assert.equal(seen.later, 'Your Pegasus ESU account', host);
+    assert.equal(seen.logo, '/assets/theme/img/pegasus-esu-white.png', host);
   }
 });

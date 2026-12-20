@@ -69,7 +69,7 @@ the title, the text (including what scripts add) and `title`, `aria-label`, `alt
 attributes. Legal text (`.legal-page`, so privacy policies keep naming who runs the tool), anything marked
 `data-brand-keep` and form fields are left as written. A project has to be served on
 the 1st Stratton address too (a route in its `wrangler.jsonc`); the footer's link to the tools page goes to
-`tools.1ststratton.org.uk`; the logos don't change.
+`tools.1ststratton.org.uk`; the Pegasus ESU logo from `img/` is swapped for the Scouts 1st Stratton one, purple or white.
 
 ## Option cards
 
@@ -111,7 +111,7 @@ version in `package.json` is the whole update. The files that stay the project's
 | What the package gives | Where it lands |
 | --- | --- |
 | `styles.css`, `theme.js`, `footer.js`, `ui.js`, `patterns.js` | `/assets/theme/` |
-| `icons.svg` (Lucide), `fonts/` (Cabin), `img/` (Pegasus ESU logos) | `/assets/theme/` |
+| `icons.svg` (Lucide), `fonts/` (Cabin), `img/` (Pegasus ESU and 1st Stratton logos) | `/assets/theme/` |
 | `version.js` (written by `pegasus-theme`) | `/assets/theme/`: `THEME_VERSION`, for a service worker's cache name |
 | `pegasus-website-theme/shell-test` | the checks a project runs from `test/theme.test.js` |
 | `pegasus-website-theme/signin` | signing in, for a Worker ([SIGNIN.md](SIGNIN.md)) |

@@ -95,7 +95,7 @@
   window.addEventListener('pageshow', apply);
 })();
 
-// The name in the title and on the page follows the address: "1st Stratton" on 1ststratton.org.uk,
+// The name in the title and on the page, and the footer's logo, follow the address: "1st Stratton" on 1ststratton.org.uk,
 // "Pegasus ESU" (as the pages are written) everywhere else. Legal text (.legal-page) and anything
 // marked data-brand-keep stay as written on both.
 (function () {
@@ -104,6 +104,7 @@
   var domain = Object.keys(BRANDS).filter(function (d) { return host === d || host.slice(-d.length - 1) === '.' + d; })[0];
   if (!domain) return;
   var NAME = BRANDS[domain];
+  var LOGO = /(\/assets\/theme\/img\/)pegasus-esu-(purple|white)\.png/;
   var ATTRIBUTES = ['title', 'aria-label', 'alt', 'placeholder', 'content'];
   // Left alone: code, what people type, and options whose text is the value the form sends.
   var KEEP = 'script, style, textarea, [contenteditable]:not([contenteditable="false"]), option:not([value]), .legal-page, [data-brand-keep]';
@@ -125,6 +126,13 @@
       var value = node.getAttribute(name);
       if (value !== null && rename(value) !== value) node.setAttribute(name, rename(value));
     });
+    var src = node.getAttribute('src');
+    if (node.tagName === 'IMG' && LOGO.test(src)) {
+      node.setAttribute('src', src.replace(LOGO, '$11st-stratton-$2.png'));
+      // Its own shape. The file has clear space round the lock-up, so 44px shows it at the Pegasus logo's 28px.
+      node.setAttribute('width', '97');
+      node.setAttribute('height', '44');
+    }
     var href = node.getAttribute('href');
     if (href === TOOLS || href === TOOLS + '/') node.setAttribute('href', 'https://tools.' + domain);
     for (var child = node.firstChild; child; child = child.nextSibling) swap(child);

@@ -308,6 +308,7 @@ dialog.dialog::backdrop { background: rgba(10, 5, 20, 0.5); }
 .pegasus-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 12px; width: 100%; max-width: var(--page-width); margin: 0 auto; padding: 18px 24px calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .pegasus-foot .pegasus-foot-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 700; text-decoration: none; }
 .pegasus-foot-brand img { display: block; height: 28px; width: auto; }
+.pegasus-foot-brand img[src*="/1st-stratton-"] { height: 44px; margin: -8px; }
 .pegasus-foot-brand:hover span { color: var(--accent); }
 .pegasus-foot-link { color: var(--accent); font-weight: 700; text-decoration: none; }
 .pegasus-foot a:hover { text-decoration: underline; }

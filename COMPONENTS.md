@@ -142,7 +142,7 @@ Don't type symbols such as `+` or `✕` as icons. A missing one is added to `scr
 
 ## Rules
 
-- Write "Pegasus ESU": on `1ststratton.org.uk` it shows as "1st Stratton". Text in `.legal-page`, or marked
+- Write "Pegasus ESU": on `1ststratton.org.uk` it shows as "1st Stratton", with that logo. Text in `.legal-page`, or marked
   `data-brand-keep`, stays as written.
 - On a tool served on `1ststratton.org.uk`, put `data-brand-keep` on anything showing names from OSM or typed by
   people (sections, events, meetings, titles). A section called "Pegasus ESU" is not branding.

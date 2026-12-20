@@ -58,6 +58,9 @@ Store `accountId` to say whose something is. Don't key anything on the name or e
 
 ## The account button
 
+Its **Account settings** link adds `?from=<this tool's origin>`, so the account page can offer a button back. The sign-in
+service only offers it for an address listed for the tool in its `src/clients.js`.
+
 Every page of a tool with sign-in has it, last in the app bar:
 
 ```html

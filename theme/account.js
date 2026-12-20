@@ -32,6 +32,13 @@ export function rateText({ limit, remaining, resetAt }, now = Date.now()) {
   return left > 0 ? `OSM requests left: ${remaining} of ${limit} · resets in ${countdown(left)}` : `OSM requests left: ${limit} of ${limit}`;
 }
 
+/** The account page's address, saying which tool the person is on so it can offer the way back. Only the origin is sent. */
+export function accountFrom(account, origin) {
+  const url = new URL(account, origin);
+  url.searchParams.set('from', origin);
+  return url.href;
+}
+
 /** What the menu offers. `name` is null when signed out; `admin` is set only for those who may use it. */
 export function accountItems({ name = null, admin = null, account = ACCOUNT, signIn, signOut, osmRate = null }) {
   if (name === null) return [{ label: 'Sign in', href: signIn }, { label: 'Account settings', href: account }];
@@ -57,7 +64,7 @@ async function who(el, here) {
   if (!body || !('user' in body)) return null;
   const user = body.user;
   const admin = user && (user.isLeader ?? user.isAdult) === true && user.roles?.includes('admin') ? el.dataset.admin || null : null;
-  return { ...own, account: el.dataset.account || body.account || ACCOUNT, name: user ? String(user.name ?? '') : null, admin, osmRate: user?.osmRate ?? null };
+  return { ...own, account: accountFrom(el.dataset.account || body.account || ACCOUNT, location.origin), name: user ? String(user.name ?? '') : null, admin, osmRate: user?.osmRate ?? null };
 }
 
 let timer = null;

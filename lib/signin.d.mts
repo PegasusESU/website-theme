@@ -7,7 +7,7 @@ export interface SignedInUser {
   /** The same answer as isLeader, kept for older code. */
   isAdult: boolean;
   roles: string[];
-  method: 'password' | 'magic' | 'microsoft' | 'osm';
+  method: 'password' | 'passkey' | 'magic' | 'microsoft' | 'osm';
   authTime: number;
   passwordAt: number | null;
 }

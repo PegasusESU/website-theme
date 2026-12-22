@@ -48,7 +48,8 @@ The theme's shared tests check the binding, the logging and the headers.
 
 `signIn({ clientId, leadersOnly: true })` (`adultsOnly` is the old name) makes everything leaders-only and asks for the password again once it was typed
 more than 12 hours ago (`passwordHours`), for shared devices. Someone who signs in by email link or Microsoft 365 is
-asked to type their auth password, and to set one if they have none.
+asked to type their auth password, and to set one if they have none. A passkey counts the same as typing the password,
+here and in `recentPassword`, so `passwordAt` is when either was last done.
 
 It returns `{ user }` (`accountId`, `name`, `email`, `isLeader`, `isAdult` (the same answer), `roles`, `method`, `authTime`, `passwordAt`) or
 `{ response }` to send back: a redirect to sign in for a page, or JSON `{ error, signIn }` with 401, 403 or 503 for
